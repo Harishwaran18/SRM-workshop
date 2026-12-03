@@ -248,3 +248,46 @@ export const fees = [
   { program: 'B.Sc / BA', perYear: 'Rs.1.20 L', total: 'Rs.3.60 L', displayOrder: 6 },
   { program: 'Hostel (AC)', perYear: 'Rs.1.80 L', total: null, displayOrder: 7 }
 ];
+
+export const facilities = [
+  { name: 'AI-Powered Smart Classrooms', category: 'Learning', description: '120+ rooms with 4K displays, real-time analytics, IoT climate control and adaptive lighting.', imageSeed: 'smart-class-vada-campus', displayOrder: 1 },
+  { name: 'Robotics & AI Lab', category: 'R&D', description: 'Autonomous systems, cobots and GPU workstations for applied AI projects.', imageSeed: 'robotics-lab-vada-camp', displayOrder: 2 },
+  { name: 'Digital Library', category: 'Knowledge', description: 'Two lakh volumes, research databases and 24/7 digital reading rooms.', imageSeed: 'library-digital-vada', displayOrder: 3 },
+  { name: 'Multi-Sport Complex', category: 'Sports', description: 'Cricket, football, basketball, swimming and a fully equipped gym.', imageSeed: 'sports-complex-vada', displayOrder: 4 },
+  { name: 'Premium Hostels', category: 'Residential', description: 'AC rooms, mess, laundry and 24/7 security for 2000+ residents.', imageSeed: 'hostel-premium-vada', displayOrder: 5 },
+  { name: 'Grand Auditorium', category: 'Events', description: '2000-seat auditorium with Dolby sound and LED walls.', imageSeed: 'auditorium-grand-vada', displayOrder: 6 },
+  { name: 'Innovation & Incubation Hub', category: 'Entrepreneurship', description: 'Startup mentoring, prototyping labs and seed funding support.', imageSeed: 'incubation-hub-vada', displayOrder: 7 },
+  { name: 'Health & Wellness Centre', category: 'Wellbeing', description: 'On-campus clinic, counselling services and fitness programmes.', imageSeed: 'health-centre-vada', displayOrder: 8 }
+];
+
+export const faculty = [
+  { name: 'Dr. Meera Krishnan', designation: 'Professor & Head', department: 'Computer Science', specialization: 'Machine Learning, Computer Vision', email: 'meera.k@srmuniv.ac.in', displayOrder: 1 },
+  { name: 'Dr. Arvind Rao', designation: 'Professor', department: 'Electronics & Communication', specialization: 'VLSI Design, Embedded Systems', email: 'arvind.r@srmuniv.ac.in', displayOrder: 2 },
+  { name: 'Dr. Kavitha Suresh', designation: 'Associate Professor', department: 'Management Studies', specialization: 'Business Analytics, Fintech', email: 'kavitha.s@srmuniv.ac.in', displayOrder: 3 },
+  { name: 'Dr. Rohan Menon', designation: 'Associate Professor', department: 'Mechanical Engineering', specialization: 'Robotics, Digital Twins', email: 'rohan.m@srmuniv.ac.in', displayOrder: 4 },
+  { name: 'Prof. Ananya Iyer', designation: 'Assistant Professor', department: 'Design', specialization: 'Interaction Design, Accessibility', email: 'ananya.i@srmuniv.ac.in', displayOrder: 5 },
+  { name: 'Dr. Sameer Khan', designation: 'Professor', department: 'Physics', specialization: 'Materials Science, Nanotechnology', email: 'sameer.k@srmuniv.ac.in', displayOrder: 6 }
+];
+
+export const testimonials = [
+  { author: 'Priya Nair', role: 'B.Tech CSE, 2025', quote: 'The project-based curriculum and industry mentors helped me land a product engineering role before graduation.', rating: 5, displayOrder: 1 },
+  { author: 'Karthik Raman', role: 'MBA, 2024', quote: 'The placement cell ran mock interviews every month. The analytics specialisation was directly useful at work.', rating: 5, displayOrder: 2 },
+  { author: 'Fatima Sheikh', role: 'B.Des UX, 2025', quote: 'Studio culture here is exceptional. We shipped real client work from the second year onwards.', rating: 5, displayOrder: 3 },
+  { author: 'Vikram Desai', role: 'M.Tech CSE, 2024', quote: 'Faculty encouraged me to publish at an international conference. The research labs are genuinely open to students.', rating: 4, displayOrder: 4 }
+];
+
+export const milestones = [
+  { year: 1985, title: 'Campus founded', description: 'SRM Vadapalani opens with three engineering programmes.', displayOrder: 1 },
+  { year: 2002, title: 'Research programmes begin', description: 'First funded research centres and PhD cohorts launched.', displayOrder: 2 },
+  { year: 2012, title: 'NAAC accreditation', description: 'Achieved NAAC A grade and expanded postgraduate offerings.', displayOrder: 3 },
+  { year: 2018, title: 'Innovation hub', description: 'Incubation centre and industry-sponsored labs established.', displayOrder: 4 },
+  { year: 2022, title: 'NAAC A++', description: 'Recognised among India\'s top-ranked private campuses.', displayOrder: 5 },
+  { year: 2025, title: 'Global partnerships', description: 'New MoUs with TU Munich and leading industry research groups.', displayOrder: 6 }
+];
+
+export const curriculum = [
+  { component: 'Core Curriculum', percentage: 60, description: 'Foundation courses, departmental core and laboratory work.', displayOrder: 1 },
+  { component: 'Electives & Specializations', percentage: 20, description: 'Cross-disciplinary electives and domain specializations.', displayOrder: 2 },
+  { component: 'Industry Integration', percentage: 15, description: 'Internships, live projects, industry visits and guest lectures.', displayOrder: 3 },
+  { component: 'Holistic Development', percentage: 5, description: 'Sports, arts, community service, wellness and value education.', displayOrder: 4 }
+];

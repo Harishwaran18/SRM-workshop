@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const backendRoot = path.resolve(here, '../..');
+const databaseDir = path.resolve(backendRoot, '../database');
 
 const splitList = (value) =>
   String(value || '')
@@ -16,6 +17,9 @@ export const config = {
   isProduction: process.env.NODE_ENV === 'production',
   port: Number(process.env.PORT || 4000),
   dbPath: process.env.DATABASE_PATH || path.join(backendRoot, 'data', 'srm.db'),
+  databaseDir,
+  seedDbPath: process.env.SEED_DB_PATH || path.join(databaseDir, 'srm.db'),
+  seedSqlPath: path.join(databaseDir, 'srm.sql'),
   frontendDir: process.env.FRONTEND_DIR || path.resolve(backendRoot, '../frontend'),
   corsOrigins: splitList(
     process.env.CORS_ORIGINS ||

@@ -10,7 +10,12 @@ import {
   news,
   events,
   admissionDates,
-  fees
+  fees,
+  facilities,
+  faculty,
+  testimonials,
+  milestones,
+  curriculum
 } from '../data/seed-data.js';
 
 const TABLES = [
@@ -23,7 +28,12 @@ const TABLES = [
   'news',
   'events',
   'admission_dates',
-  'fees'
+  'fees',
+  'facilities',
+  'faculty',
+  'testimonials',
+  'milestones',
+  'curriculum'
 ];
 
 export function seedDatabase(db, { force = false } = {}) {
@@ -107,6 +117,48 @@ export function seedDatabase(db, { force = false } = {}) {
     'INSERT INTO fees (program, per_year, total, display_order) VALUES (?, ?, ?, ?)'
   );
   for (const row of fees) insertFee.run(row.program, row.perYear, row.total, row.displayOrder);
+
+  const insertFacility = db.prepare(
+    'INSERT INTO facilities (name, category, description, image_seed, display_order) VALUES (?, ?, ?, ?, ?)'
+  );
+  for (const row of facilities) {
+    insertFacility.run(row.name, row.category, row.description, row.imageSeed, row.displayOrder);
+  }
+
+  const insertFaculty = db.prepare(
+    'INSERT INTO faculty (name, designation, department, specialization, email, display_order) VALUES (?, ?, ?, ?, ?, ?)'
+  );
+  for (const row of faculty) {
+    insertFaculty.run(
+      row.name,
+      row.designation,
+      row.department,
+      row.specialization,
+      row.email,
+      row.displayOrder
+    );
+  }
+
+  const insertTestimonial = db.prepare(
+    'INSERT INTO testimonials (author, role, quote, rating, display_order) VALUES (?, ?, ?, ?, ?)'
+  );
+  for (const row of testimonials) {
+    insertTestimonial.run(row.author, row.role, row.quote, row.rating, row.displayOrder);
+  }
+
+  const insertMilestone = db.prepare(
+    'INSERT INTO milestones (year, title, description, display_order) VALUES (?, ?, ?, ?)'
+  );
+  for (const row of milestones) {
+    insertMilestone.run(row.year, row.title, row.description, row.displayOrder);
+  }
+
+  const insertCurriculum = db.prepare(
+    'INSERT INTO curriculum (component, percentage, description, display_order) VALUES (?, ?, ?, ?)'
+  );
+  for (const row of curriculum) {
+    insertCurriculum.run(row.component, row.percentage, row.description, row.displayOrder);
+  }
 }
 
 export function seedIfEmpty(db) {

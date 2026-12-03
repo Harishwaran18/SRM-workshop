@@ -35,7 +35,7 @@ Browser
    ├── GET /                     → frontend/index.html + css/js
    ├── GET /api/*                → Express REST API
    │                                  │
-   │                                  └── SQLite (backend/data/srm.db)
+   │                                  └── SQLite (database/srm.db → backend/data/srm.db)
    └── POST /api/contact
        POST /api/admissions/enquiry
 ```
@@ -43,6 +43,9 @@ Browser
 The API also serves the frontend in production, so a single process and a single port are
 enough. The frontend is plain HTML/CSS/JS and can be hosted separately if needed; set
 `window.SRM_API_BASE` before loading `js/api.js` to point it at another API origin.
+
+A complete, pre-seeded database ships in `database/`. On first start the backend copies it
+to `backend/data/srm.db`, so no seed step is required after downloading the project.
 
 ## Project structure
 
@@ -55,9 +58,12 @@ enough. The frontend is plain HTML/CSS/JS and can be hosted separately if needed
 │   │   ├── config/env.js         # Environment configuration
 │   │   ├── data/seed-data.js     # Seed content
 │   │   ├── db/
-│   │   │   ├── index.js          # node:sqlite connection
-│   │   │   ├── schema.sql        # Tables and indexes
-│   │   │   └── seed.js           # Idempotent seeding
+│   │   │   ├── index.js          # node:sqlite connection + snapshot bootstrap
+│   │   │   ├── schema.sql        # 17 tables and indexes
+│   │   │   ├── seed.js           # Idempotent seeding
+│   │   │   ├── snapshot.js       # Rebuild database/srm.db + srm.sql
+│   │   │   ├── dump.js           # SQL dump writer
+│   │   │   └── restore.js        # Restore the shipped snapshot
 │   │   ├── middleware/           # Errors, validation, rate limits, admin auth
 │   │   ├── routes/               # REST route modules
 │   │   └── utils/errors.js       # ApiError helpers
@@ -70,9 +76,18 @@ enough. The frontend is plain HTML/CSS/JS and can be hosted separately if needed
 │   └── js/
 │       ├── app.js                # UI interactions (navigation, reveal, counters)
 │       └── api.js                # API client and live-data hydration
+├── database/
+│   ├── srm.db                    # Complete pre-seeded SQLite database
+│   ├── srm.sql                   # Portable SQL dump
+│   └── README.md                 # Table reference and DB commands
+├── scripts/package.mjs           # Builds the deployable zip
 ├── .github/workflows/ci.yml
 ├── Dockerfile
 ├── docker-compose.yml
+├── render.yaml                   # Render blueprint (Node + disk)
+├── railway.json                  # Railway config
+├── Procfile                      # Heroku-compatible start command
+├── nixpacks.toml                 # Node 24 for Nixpacks builds
 ├── .env.example
 └── package.json
 ```
@@ -92,7 +107,8 @@ cp backend/.env.example backend/.env
 npm start
 ```
 
-Open <http://localhost:4000>. The database is created and seeded automatically on first run.
+Open <http://localhost:4000>. The complete database is included: on first start it is
+copied from `database/srm.db` to `backend/data/srm.db`. No separate seed step is needed.
 
 For development with automatic restart:
 
@@ -103,8 +119,53 @@ npm run dev
 To reseed the database from scratch:
 
 ```bash
-npm run seed
+rm -f backend/data/srm.db
+npm start
 ```
+
+To restore the shipped snapshot (destructive):
+
+```bash
+npm run db:restore -- --force
+```
+
+## Download and deploy
+
+The repository ships everything needed to run or deploy the project:
+
+- `frontend/` — the complete site
+- `backend/` — the Express API
+- `database/srm.db` — complete, pre-seeded SQLite database
+- `database/srm.sql` — portable SQL dump
+
+Download the repository as a ZIP, then:
+
+```bash
+npm run install:all
+npm start
+```
+
+Or build a clean deployment archive without `node_modules`, runtime data or `.env` files:
+
+```bash
+npm run package
+# dist/srm-vadapalani-deploy.zip
+```
+
+The archive contains a `START-HERE.txt`, the database, the frontend, the backend and all
+deployment configs. Extract it, run `npm run install:all`, then `npm start`.
+
+### One-click platforms
+
+| Platform | How |
+| --- | --- |
+| Docker | `docker compose up --build` |
+| Render | Create a Blueprint from `render.yaml` |
+| Railway | Deploy the repo; `railway.json` sets the start command and health check |
+| Heroku-style | `Procfile` runs `node backend/src/server.js` |
+
+Set `DATABASE_PATH` to a persistent volume on platforms with ephemeral disks, and set a
+strong `ADMIN_API_KEY`.
 
 ## API
 
@@ -134,6 +195,11 @@ All responses use the shape below. Errors include a stable `code` and optional `
 | POST | `/api/admissions/enquiry` | Submit an admission enquiry |
 | POST | `/api/contact` | Submit a contact message |
 | GET | `/api/contact` | List contact messages (**requires `x-api-key`**) |
+| GET | `/api/about` | Milestones, testimonials and campus stats |
+| GET | `/api/campus` | Campus facilities with image URLs |
+| GET | `/api/faculty` | Faculty directory. Filter: `department` |
+| GET | `/api/curriculum` | Curriculum mix |
+| GET | `/api/content` | Everything above in one response, useful for static clients |
 
 ### Examples
 
@@ -156,6 +222,7 @@ Backend (`backend/.env`):
 | `NODE_ENV` | `development` | Enables production logging and error redaction |
 | `PORT` | `4000` | HTTP port |
 | `DATABASE_PATH` | `backend/data/srm.db` | SQLite file; use `:memory:` for ephemeral runs |
+| `SEED_DB_PATH` | `database/srm.db` | Snapshot copied on first start when the runtime DB is absent |
 | `CORS_ORIGINS` | localhost origins | Comma-separated allowed browser origins |
 | `ADMIN_API_KEY` | empty (admin disabled) | Key for `GET /api/contact` |
 | `RATE_LIMIT_WINDOW_MS` | `900000` | API rate-limit window |
@@ -172,7 +239,8 @@ npm test
 ```
 
 The suite boots the Express app with an in-memory SQLite database and exercises every
-endpoint, including validation failures, 404 handling and admin authentication.
+endpoint, including validation failures, 404 handling, admin authentication and the
+aggregate `/api/content` endpoint. 22 tests run on Node's built-in test runner.
 
 ## Docker
 
@@ -180,16 +248,18 @@ endpoint, including validation failures, 404 handling and admin authentication.
 ADMIN_API_KEY=super-secret docker compose up --build
 ```
 
-The API and site are available at <http://localhost:4000>. The SQLite file is stored in the
-`srm-data` volume so it survives container recreation.
+The API and site are available at <http://localhost:4000>. The image includes
+`database/srm.db`; on first run it is copied into the `srm-data` volume, so the container
+starts with the complete database and keeps submissions across restarts.
 
 ## Deployment notes
 
 - Terminate TLS at a reverse proxy (Caddy, Nginx, a cloud load balancer) and forward to
   port 4000.
 - Set a strong `ADMIN_API_KEY`, a production `CORS_ORIGINS` value and `NODE_ENV=production`.
-- Back up the SQLite file (or the `srm-data` volume). For higher write concurrency, replace
-  the database layer with PostgreSQL while keeping the route contracts unchanged.
+- Back up the SQLite file (or the `srm-data` volume) with `npm run db:dump`.
+  For higher write concurrency, replace the database layer with PostgreSQL while keeping
+  the route contracts unchanged.
 - The frontend depends on the Tailwind CDN and Lucide CDN. For a fully offline deployment,
   vendor those assets into `frontend/assets/`.
 

@@ -49,3 +49,52 @@ jobs:
 
       - name: Build image
         run: docker build -t srm-vadapalani:${{ github.sha }} .
+
+  package:
+    name: Package and verify database
+    runs-on: ubuntu-latest
+    needs: backend
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24.x
+
+      - name: Verify shipped database
+        run: |
+          node -e "
+          const { DatabaseSync } = require('node:sqlite');
+          const db = new DatabaseSync('database/srm.db');
+          const count = db.prepare(\"SELECT COUNT(*) AS c FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'\").get().c;
+          const programs = db.prepare('SELECT COUNT(*) AS c FROM programs').get().c;
+          db.close();
+          if (count !== 17 || programs < 8) { console.error({ count, programs }); process.exit(1); }
+          console.log({ tables: count, programs });
+          "
+
+      - name: Build deployable zip
+        run: npm run package
+
+      - name: Check archive contents
+        run: |
+          python3 - <<'PY'
+          import zipfile
+          z = zipfile.ZipFile('dist/srm-vadapalani-deploy.zip')
+          names = z.namelist()
+          required = [
+              'database/srm.db',
+              'database/srm.sql',
+              'backend/src/server.js',
+              'backend/src/data/seed-data.js',
+              'frontend/index.html',
+              'START-HERE.txt',
+          ]
+          missing = [name for name in required if name not in names]
+          assert not missing, f'missing from zip: {missing}'
+          assert not any('node_modules' in name for name in names)
+          assert not any(name.startswith('backend/data/') for name in names)
+          print(f'archive ok: {len(names)} entries')
+          PY

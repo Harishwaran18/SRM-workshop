@@ -6,6 +6,8 @@ backend/data/
 *.db
 *.db-shm
 *.db-wal
+# The shipped, pre-seeded snapshot is part of the project
+!database/srm.db
 
 # Environment
 .env
@@ -24,3 +26,6 @@ coverage/
 
 # Agent workspace artifacts
 .agent_tmp/
+
+# Build/packaging output
+dist/

@@ -6,7 +6,10 @@ backend/data
 *.db
 *.db-shm
 *.db-wal
+!database/srm.db
 .env
 .env.*
 *.log
 .agent_tmp
+dist
+tests
