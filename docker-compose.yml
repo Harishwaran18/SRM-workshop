@@ -1,0 +1,17 @@
+services:
+  api:
+    build: .
+    ports:
+      - "4000:4000"
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      DATABASE_PATH: /app/backend/data/srm.db
+      ADMIN_API_KEY: ${ADMIN_API_KEY:-change-me-in-production}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:4000}
+    volumes:
+      - srm-data:/app/backend/data
+    restart: unless-stopped
+
+volumes:
+  srm-data:

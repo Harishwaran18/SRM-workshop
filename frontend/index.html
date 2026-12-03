@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRM IST — Vadapalani Campus</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','sans-serif']}}}}
+    </script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="preloader" id="pl"><div class="text-center"><div class="w-11 h-11 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-bold text-sm mx-auto">SRM</div><div class="text-[10px] font-semibold uppercase tracking-[.3em] text-white/25 mt-3">Loading</div><div class="pl-track mx-auto"><div class="pl-bar" id="plBar"></div></div></div></div>
+<div class="noise"></div>
+<div class="page-transition" id="pt"></div>
+
+<!-- TICKER -->
+<div class="fixed top-0 left-0 right-0 z-[60] bg-indigo-600/90 backdrop-blur-sm h-7 flex items-center overflow-hidden">
+    <div id="tickerTrack" class="ticker-t flex items-center gap-10 whitespace-nowrap" style="width:max-content">
+        <span class="text-[10px] font-medium text-white/90 flex items-center gap-1.5"><i data-lucide="bell" class="w-3 h-3"></i>Admissions Open 2025–26</span>
+        <span class="text-[10px] font-medium text-white/90 flex items-center gap-1.5"><i data-lucide="trophy" class="w-3 h-3"></i>Student wins National Hackathon 2025</span>
+        <span class="text-[10px] font-medium text-white/90 flex items-center gap-1.5"><i data-lucide="globe" class="w-3 h-3"></i>New MoU with TU Munich</span>
+        <span class="text-[10px] font-medium text-white/90 flex items-center gap-1.5"><i data-lucide="briefcase" class="w-3 h-3"></i>96% Placement — 12.5 LPA Highest</span>
+        <span class="text-[10px] font-medium text-white/90 flex items-center gap-1.5"><i data-lucide="calendar" class="w-3 h-3"></i>Aarush 2025 registrations open</span>
+        <span class="text-[10px] font-medium text-white/90 flex items-center gap-1.5"><i data-lucide="bell" class="w-3 h-3"></i>Admissions Open 2025–26</span>
+        <span class="text-[10px] font-medium text-white/90 flex items-center gap-1.5"><i data-lucide="trophy" class="w-3 h-3"></i>Student wins National Hackathon 2025</span>
+        <span class="text-[10px] font-medium text-white/90 flex items-center gap-1.5"><i data-lucide="globe" class="w-3 h-3"></i>New MoU with TU Munich</span>
+        <span class="text-[10px] font-medium text-white/90 flex items-center gap-1.5"><i data-lucide="briefcase" class="w-3 h-3"></i>96% Placement — 12.5 LPA Highest</span>
+        <span class="text-[10px] font-medium text-white/90 flex items-center gap-1.5"><i data-lucide="calendar" class="w-3 h-3"></i>Aarush 2025 registrations open</span>
+    </div>
+</div>
+
+<!-- NAV -->
+<nav id="nav" class="fixed top-7 left-0 right-0 z-50 transition-all duration-400">
+    <div class="max-w-7xl mx-auto px-4 md:px-10">
+        <div class="glass rounded-2xl px-4 md:px-6 py-2.5 flex items-center justify-between">
+            <a href="#" onclick="go('home');return false" class="flex items-center gap-2.5 group">
+                <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold text-[10px] group-hover:bg-indigo-500 transition-colors">SRM</div>
+                <div class="hidden sm:block"><div class="text-white text-[11px] font-semibold tracking-tight leading-none">SRM IST</div><div class="text-[8px] text-white/35 font-medium tracking-widest uppercase mt-0.5">Vadapalani</div></div>
+            </a>
+            <div class="hidden lg:flex items-center gap-5">
+                <a href="#" onclick="go('home');return false" class="nav-l act text-[10px] font-medium uppercase tracking-widest text-white/45 hover:text-white transition-colors" data-page="home">Home</a>
+                <a href="#" onclick="go('about');return false" class="nav-l text-[10px] font-medium uppercase tracking-widest text-white/45 hover:text-white transition-colors" data-page="about">About</a>
+                <a href="#" onclick="go('academics');return false" class="nav-l text-[10px] font-medium uppercase tracking-widest text-white/45 hover:text-white transition-colors" data-page="academics">Academics</a>
+                <a href="#" onclick="go('campus');return false" class="nav-l text-[10px] font-medium uppercase tracking-widest text-white/45 hover:text-white transition-colors" data-page="campus">Campus</a>
+                <a href="#" onclick="go('placements');return false" class="nav-l text-[10px] font-medium uppercase tracking-widest text-white/45 hover:text-white transition-colors" data-page="placements">Placements</a>
+                <a href="#" onclick="go('research');return false" class="nav-l text-[10px] font-medium uppercase tracking-widest text-white/45 hover:text-white transition-colors" data-page="research">Research</a>
+                <a href="#" onclick="go('admissions');return false" class="nav-l text-[10px] font-medium uppercase tracking-widest text-white/45 hover:text-white transition-colors" data-page="admissions">Admissions</a>
+                <a href="#" onclick="go('contact');return false" class="nav-l text-[10px] font-medium uppercase tracking-widest text-white/45 hover:text-white transition-colors" data-page="contact">Contact</a>
+            </div>
+            <div class="flex items-center gap-2">
+                <a href="#" onclick="go('admissions');return false" class="hidden md:inline-flex bg-white text-black text-[9px] font-bold uppercase tracking-widest px-4 py-2 rounded-full hover:bg-indigo-50 hover:scale-105 transition-all">Apply</a>
+                <button id="mobBtn" class="lg:hidden w-8 h-8 flex items-center justify-center text-white/40 hover:text-white transition-colors rounded-lg hover:bg-white/5"><i data-lucide="menu" class="w-4 h-4" id="mobIco"></i></button>
+            </div>
+        </div>
+        <div id="mobMenu" class="mob-menu lg:hidden mt-2 glass rounded-2xl">
+            <div class="px-5 py-5 flex flex-col gap-4">
+                <a href="#" onclick="go('home');cm();return false" class="text-sm text-white/45 hover:text-white transition-colors">Home</a>
+                <a href="#" onclick="go('about');cm();return false" class="text-sm text-white/45 hover:text-white transition-colors">About</a>
+                <a href="#" onclick="go('academics');cm();return false" class="text-sm text-white/45 hover:text-white transition-colors">Academics</a>
+                <a href="#" onclick="go('campus');cm();return false" class="text-sm text-white/45 hover:text-white transition-colors">Campus</a>
+                <a href="#" onclick="go('placements');cm();return false" class="text-sm text-white/45 hover:text-white transition-colors">Placements</a>
+                <a href="#" onclick="go('research');cm();return false" class="text-sm text-white/45 hover:text-white transition-colors">Research</a>
+                <a href="#" onclick="go('admissions');cm();return false" class="text-sm text-white/45 hover:text-white transition-colors">Admissions</a>
+                <a href="#" onclick="go('contact');cm();return false" class="text-sm text-white/45 hover:text-white transition-colors">Contact</a>
+                <div class="gl"></div>
+                <a href="#" onclick="go('admissions');cm();return false" class="inline-flex items-center justify-center bg-white text-black text-[10px] font-bold uppercase tracking-widest px-4 py-2.5 rounded-full w-full">Apply Now</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- ============================================================ -->
+<!-- PAGE: HOME -->
+<!-- ============================================================ -->
+<div class="page active" id="page-home">
+    <section class="min-h-screen flex items-center justify-center relative overflow-hidden pt-14">
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="aurora" style="width:55vw;height:55vw;top:-15%;left:-15%;background:var(--aurora-1);filter:blur(90px);opacity:.28"></div>
+            <div class="aurora" style="width:65vw;height:65vw;top:15%;right:-25%;background:var(--aurora-2);filter:blur(90px);opacity:.18;animation-delay:-6s"></div>
+            <div class="aurora" style="width:45vw;height:45vw;bottom:-15%;left:15%;background:var(--aurora-3);filter:blur(90px);opacity:.12;animation-delay:-12s"></div>
+        </div>
+        <div class="absolute inset-0"><img src="https://picsum.photos/seed/srm-vada-hero-premium/1920/1080.jpg" alt="" class="w-full h-full object-cover opacity-22 mix-blend-overlay grayscale scale-110"><div class="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/30 to-[rgba(5,5,5,.7)]"></div></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-6 md:px-12 text-center w-full">
+            <div class="rv-t flex flex-wrap items-center justify-center gap-2.5 mb-7 fb">
+                <span class="glass rounded-full px-3.5 py-1 text-[9px] font-semibold uppercase tracking-[.15em] text-white/55 flex items-center gap-1.5 bg-g"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 pd"></span>NAAC A++</span>
+                <span class="glass rounded-full px-3.5 py-1 text-[9px] font-semibold uppercase tracking-[.15em] text-white/55">NIRF Top 50</span>
+                <span class="glass rounded-full px-3.5 py-1 text-[9px] font-semibold uppercase tracking-[.15em] text-white/55">QS World Ranked</span>
+            </div>
+            <h1 class="rv-t text-5xl sm:text-7xl md:text-8xl lg:text-[8.5rem] font-semibold tracking-tighter leading-[.85] text-glow mb-7" style="transition-delay:.1s">SRM<br><span class="bg-gradient-to-r from-indigo-400 via-purple-400 to-teal-400 bg-clip-text text-transparent">Vadapalani</span></h1>
+            <p class="rv-t max-w-2xl mx-auto text-base md:text-lg text-white/35 font-light leading-relaxed mb-10" style="transition-delay:.22s">Where world-class infrastructure meets transformative education — creating the next generation of innovators, leaders, and global citizens.</p>
+            <div class="rv-t flex flex-col sm:flex-row items-center justify-center gap-3 mb-14" style="transition-delay:.35s">
+                <a href="#" onclick="go('admissions');return false" class="group inline-flex items-center gap-2.5 bg-white text-black text-[11px] font-bold uppercase tracking-widest px-7 py-3.5 rounded-full hover:bg-indigo-50 hover:scale-105 transition-all shadow-2xl shadow-white/5">Begin Your Application <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i></a>
+                <a href="#" onclick="go('campus');return false" class="group inline-flex items-center gap-2.5 glass glass-h text-white text-[11px] font-bold uppercase tracking-widest px-7 py-3.5 rounded-full transition-all">Explore Campus <i data-lucide="play" class="w-3.5 h-3.5"></i></a>
+            </div>
+            <div class="rv-b grid grid-cols-2 md:grid-cols-4 gap-px bg-white/5 rounded-2xl overflow-hidden max-w-3xl mx-auto" style="transition-delay:.5s">
+                <div class="bg-[#050505] p-5 text-center hover:bg-white/[.02] transition-colors"><div class="text-2xl md:text-3xl font-extralight tracking-tighter text-white counter-v" data-stat="students" data-target="15000" data-suffix="+">0</div><div class="text-[8px] font-semibold uppercase tracking-[.2em] text-white/25 mt-1">Students</div></div>
+                <div class="bg-[#050505] p-5 text-center hover:bg-white/[.02] transition-colors"><div class="text-2xl md:text-3xl font-extralight tracking-tighter text-white counter-v" data-stat="faculty" data-target="500" data-suffix="+">0</div><div class="text-[8px] font-semibold uppercase tracking-[.2em] text-white/25 mt-1">Faculty</div></div>
+                <div class="bg-[#050505] p-5 text-center hover:bg-white/[.02] transition-colors"><div class="text-2xl md:text-3xl font-extralight tracking-tighter text-white counter-v" data-stat="programs" data-target="30" data-suffix="+">0</div><div class="text-[8px] font-semibold uppercase tracking-[.2em] text-white/25 mt-1">Programs</div></div>
+                <div class="bg-[#050505] p-5 text-center hover:bg-white/[.02] transition-colors"><div class="text-2xl md:text-3xl font-extralight tracking-tighter text-white counter-v" data-stat="legacy" data-target="40" data-suffix=" Yrs">0</div><div class="text-[8px] font-semibold uppercase tracking-[.2em] text-white/25 mt-1">Legacy</div></div>
+            </div>
+        </div>
+        <div class="absolute bottom-7 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 rv-t" style="transition-delay:.65s"><span class="text-[8px] font-semibold uppercase tracking-[.25em] text-white/15">Scroll</span><div class="w-px h-8 bg-gradient-to-b from-white/15 to-transparent"></div></div>
+    </section>
+
+    <section class="py-20 md:py-28">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="text-center mb-14"><span class="rv-t text-[10px] font-semibold uppercase tracking-[.2em] text-indigo-400 mb-3 block">Why SRM Vadapalani</span><h2 class="rv-t text-3xl md:text-5xl font-medium tracking-tight" style="transition-delay:.1s">Excellence Across <span class="text-white/35">Every Dimension</span></h2></div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="rv-b stat-card cs cursor-pointer" style="transition-delay:.05s"><div class="w-11 h-11 rounded-xl bg-indigo-500/10 flex items-center justify-center mb-4"><i data-lucide="graduation-cap" class="w-5 h-5 text-indigo-400"></i></div><h3 class="text-base font-medium mb-2 relative z-10">Academic Rigor</h3><p class="text-xs text-white/30 font-light leading-relaxed relative z-10">Industry-aligned curriculum designed with 50+ global university partners and corporate advisory boards.</p></div>
+                <div class="rv-b stat-card cs cursor-pointer" style="transition-delay:.1s"><div class="w-11 h-11 rounded-xl bg-purple-500/10 flex items-center justify-center mb-4"><i data-lucide="building-2" class="w-5 h-5 text-purple-400"></i></div><h3 class="text-base font-medium mb-2 relative z-10">World Infrastructure</h3><p class="text-xs text-white/30 font-light leading-relaxed relative z-10">120+ smart classrooms, 85 labs, 5G Wi-Fi, Olympic-size sports complex, and premium hostels.</p></div>
+                <div class="rv-b stat-card cs cursor-pointer" style="transition-delay:.15s"><div class="w-11 h-11 rounded-xl bg-teal-500/10 flex items-center justify-center mb-4"><i data-lucide="trending-up" class="w-5 h-5 text-teal-400"></i></div><h3 class="text-base font-medium mb-2 relative z-10">96% Placements</h3><p class="text-xs text-white/30 font-light leading-relaxed relative z-10">250+ recruiters, 12.5 LPA highest, dedicated placement cell with year-round training programs.</p></div>
+                <div class="rv-b stat-card cs cursor-pointer" style="transition-delay:.2s"><div class="w-11 h-11 rounded-xl bg-amber-500/10 flex items-center justify-center mb-4"><i data-lucide="globe-2" class="w-5 h-5 text-amber-400"></i></div><h3 class="text-base font-medium mb-2 relative z-10">Global Exposure</h3><p class="text-xs text-white/30 font-light leading-relaxed relative z-10">Semester exchange, dual degrees, international internships, and collaborative research across 30+ countries.</p></div>
+            </div>
+        </div>
+    </section>
+    <div class="max-w-7xl mx-auto px-6 md:px-12"><div class="gl"></div></div>
+
+    <section class="py-20 md:py-28">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div><span class="rv-t text-[10px] font-semibold uppercase tracking-[.2em] text-indigo-400 mb-3 block">Featured Programs</span><h2 class="rv-t text-3xl md:text-4xl font-medium tracking-tight" style="transition-delay:.1s">Popular Among <span class="text-white/35">Aspirants</span></h2></div>
+                <a href="#" onclick="go('academics');return false" class="rv-u group inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-white/30 hover:text-white transition-colors" style="transition-delay:.15s">All Programs <i data-lucide="arrow-right" class="w-3 h-3 group-hover:translate-x-1 transition-transform"></i></a>
+            </div>
+            <div class="grid md:grid-cols-3 gap-5">
+                <div class="rv-b cs glass glass-h rounded-2xl overflow-hidden transition-all cursor-pointer group"><div class="aspect-[16/9] overflow-hidden relative"><img src="https://picsum.photos/seed/cse-ai-hero/800/450.jpg" alt="" class="w-full h-full object-cover opacity-50 group-hover:opacity-75 group-hover:scale-105 transition-all duration-700"><div class="absolute top-3 right-3 glass rounded-full px-2.5 py-0.5 text-[8px] font-semibold uppercase tracking-wider text-emerald-400">Popular</div></div><div class="p-5 relative z-10"><span class="text-[9px] font-semibold uppercase tracking-[.15em] text-indigo-400 mb-1.5 block">B.Tech · 4 Years</span><h3 class="text-base font-medium tracking-tight mb-1.5">Computer Science & AI</h3><p class="text-[11px] text-white/30 font-light leading-relaxed mb-3">ML, Cybersecurity, Cloud, Data Science</p><span class="text-[9px] font-bold uppercase tracking-widest text-indigo-400 flex items-center gap-1">Details <i data-lucide="arrow-right" class="w-2.5 h-2.5 group-hover:translate-x-1 transition-transform"></i></span></div></div>
+                <div class="rv-b cs glass glass-h rounded-2xl overflow-hidden transition-all cursor-pointer group" style="transition-delay:.05s"><div class="aspect-[16/9] overflow-hidden"><img src="https://picsum.photos/seed/mba-flagship/800/450.jpg" alt="" class="w-full h-full object-cover opacity-50 group-hover:opacity-75 group-hover:scale-105 transition-all duration-700"></div><div class="p-5 relative z-10"><span class="text-[9px] font-semibold uppercase tracking-[.15em] text-amber-400 mb-1.5 block">MBA · 2 Years</span><h3 class="text-base font-medium tracking-tight mb-1.5">Business Administration</h3><p class="text-[11px] text-white/30 font-light leading-relaxed mb-3">Finance, Marketing, Fintech, Analytics</p><span class="text-[9px] font-bold uppercase tracking-widest text-amber-400 flex items-center gap-1">Details <i data-lucide="arrow-right" class="w-2.5 h-2.5 group-hover:translate-x-1 transition-transform"></i></span></div></div>
+                <div class="rv-b cs glass glass-h rounded-2xl overflow-hidden transition-all cursor-pointer group" style="transition-delay:.1s"><div class="aspect-[16/9] overflow-hidden"><img src="https://picsum.photos/seed/ux-design-bdes/800/450.jpg" alt="" class="w-full h-full object-cover opacity-50 group-hover:opacity-75 group-hover:scale-105 transition-all duration-700"></div><div class="p-5 relative z-10"><span class="text-[9px] font-semibold uppercase tracking-[.15em] text-teal-400 mb-1.5 block">B.Des · 4 Years</span><h3 class="text-base font-medium tracking-tight mb-1.5">UX Design & Interaction</h3><p class="text-[11px] text-white/30 font-light leading-relaxed mb-3">HCI, Design Thinking, AR/VR, Motion</p><span class="text-[9px] font-bold uppercase tracking-widest text-teal-400 flex items-center gap-1">Details <i data-lucide="arrow-right" class="w-2.5 h-2.5 group-hover:translate-x-1 transition-transform"></i></span></div></div>
+            </div>
+        </div>
+    </section>
+    <div class="max-w-7xl mx-auto px-6 md:px-12"><div class="gl"></div></div>
+
+    <section class="py-20 md:py-28 bg-[#030303]">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div><span class="rv-t text-[10px] font-semibold uppercase tracking-[.2em] text-emerald-400 mb-3 block">Placement Highlights</span><h2 class="rv-t text-3xl md:text-4xl font-medium tracking-tight mb-6" style="transition-delay:.1s">Numbers That <span class="text-white/35">Matter</span></h2>
+                <div class="space-y-5">
+                    <div class="rv-b" style="transition-delay:.15s"><div class="flex justify-between mb-1.5"><span class="text-sm text-white/40">Placement Rate</span><span class="text-xl font-extralight tracking-tighter">96%</span></div><div class="h-1.5 rounded-full bg-white/5 overflow-hidden"><div class="s-bar h-full rounded-full bg-gradient-to-r from-indigo-500 to-purple-500" style="width:96%"></div></div></div>
+                    <div class="rv-b" style="transition-delay:.2s"><div class="flex justify-between mb-1.5"><span class="text-sm text-white/40">Average CTC</span><span class="text-xl font-extralight tracking-tighter">6.2 LPA</span></div><div class="h-1.5 rounded-full bg-white/5 overflow-hidden"><div class="s-bar h-full rounded-full bg-gradient-to-r from-purple-500 to-teal-400" style="width:62%"></div></div></div>
+                    <div class="rv-b" style="transition-delay:.25s"><div class="flex justify-between mb-1.5"><span class="text-sm text-white/40">Dream Offers >10 LPA</span><span class="text-xl font-extralight tracking-tighter">34%</span></div><div class="h-1.5 rounded-full bg-white/5 overflow-hidden"><div class="s-bar h-full rounded-full bg-gradient-to-r from-teal-400 to-emerald-400" style="width:34%"></div></div></div>
+                </div>
+                <a href="#" onclick="go('placements');return false" class="rv-u group inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-white/30 hover:text-white transition-colors mt-6" style="transition-delay:.3s">Full Placement Report <i data-lucide="arrow-right" class="w-3 h-3 group-hover:translate-x-1 transition-transform"></i></a>
+            </div>
+            <div class="rv-b glass rounded-2xl p-6" style="transition-delay:.15s">
+                <div class="flex items-center gap-2 mb-5"><i data-lucide="briefcase" class="w-4 h-4 text-indigo-400"></i><span class="text-[9px] font-semibold uppercase tracking-[.15em] text-white/35">Top Recruiters</span></div>
+                <div class="grid grid-cols-5 sm:grid-cols-8 gap-3">
+                    <div class="flex flex-col items-center gap-1 group"><div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors"><span class="text-sm font-bold text-white/25 group-hover:text-white/50 transition-colors">G</span></div><span class="text-[8px] text-white/20">Google</span></div>
+                    <div class="flex flex-col items-center gap-1 group"><div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors"><span class="text-sm font-bold text-white/25 group-hover:text-white/50 transition-colors">M</span></div><span class="text-[8px] text-white/20">Microsoft</span></div>
+                    <div class="flex flex-col items-center gap-1 group"><div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors"><span class="text-sm font-bold text-white/25 group-hover:text-white/50 transition-colors">A</span></div><span class="text-[8px] text-white/20">Amazon</span></div>
+                    <div class="flex flex-col items-center gap-1 group"><div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors"><span class="text-sm font-bold text-white/25 group-hover:text-white/50 transition-colors">T</span></div><span class="text-[8px] text-white/20">TCS</span></div>
+                    <div class="flex flex-col items-center gap-1 group"><div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors"><span class="text-sm font-bold text-white/25 group-hover:text-white/50 transition-colors">I</span></div><span class="text-[8px] text-white/20">Infosys</span></div>
+                    <div class="flex flex-col items-center gap-1 group"><div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors"><span class="text-sm font-bold text-white/25 group-hover:text-white/50 transition-colors">W</span></div><span class="text-[8px] text-white/20">Wipro</span></div>
+                    <div class="flex flex-col items-center gap-1 group"><div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors"><span class="text-sm font-bold text-white/25 group-hover:text-white/50 transition-colors">D</span></div><span class="text-[8px] text-white/20">Deloitte</span></div>
+                    <div class="flex flex-col items-center gap-1 group"><div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors"><span class="text-sm font-bold text-white/25 group-hover:text-white/50 transition-colors">Z</span></div><span class="text-[8px] text-white/20">Zoho</span></div>
+                </div>
+            </div>
+        </div></div>
+    </section>
+
+    <section class="py-24 md:py-36 relative overflow-hidden">
+        <div class="aurora" style="width:50vw;height:50vw;top:0;left:50%;transform:translateX(-50%);background:var(--aurora-1);filter:blur(100px);opacity:.1;animation-delay:-4s"></div>
+        <div class="max-w-4xl mx-auto px-6 md:px-12 text-center relative z-10">
+            <h2 class="rv-t text-3xl md:text-5xl lg:text-6xl font-semibold tracking-tighter text-glow mb-6">Ready to Shape <span class="bg-gradient-to-r from-indigo-400 to-teal-400 bg-clip-text text-transparent">Your Future?</span></h2>
+            <p class="rv-b text-base md:text-lg text-white/35 font-light mb-10 max-w-xl mx-auto">Admissions are now open for 2025–26. Take the first step towards a world-class education.</p>
+            <div class="rv-u flex flex-col sm:flex-row items-center justify-center gap-3"><a href="#" onclick="go('admissions');return false" class="group inline-flex items-center gap-2.5 bg-white text-black text-[11px] font-bold uppercase tracking-widest px-8 py-4 rounded-full hover:bg-indigo-50 hover:scale-105 transition-all shadow-2xl shadow-white/5">Apply Now <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i></a><button onclick="showToast('Downloading e-brochure...')" class="group inline-flex items-center gap-2.5 glass glass-h text-white text-[11px] font-bold uppercase tracking-widest px-8 py-4 rounded-full transition-all"><i data-lucide="download" class="w-3.5 h-3.5"></i>Brochure</button></div>
+        </div>
+    </section>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE: ABOUT -->
+<!-- ============================================================ -->
+<div class="page" id="page-about">
+    <section class="pt-32 pb-16 md:pt-40 md:pb-20 relative overflow-hidden">
+        <div class="aurora" style="width:30vw;height:30vw;top:10%;right:-10%;background:var(--aurora-1);filter:blur(100px);opacity:.06;animation-delay:-5s"></div>
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <span class="rv-t text-[10px] font-semibold uppercase tracking-[.2em] text-indigo-400 mb-3 block">About SRM Vadapalani</span>
+            <h1 class="rv-t text-4xl md:text-6xl lg:text-7xl font-semibold tracking-tighter text-glow mb-6" style="transition-delay:.1s">A Legacy of <span class="bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">Distinction</span></h1>
+            <p class="rv-b text-base md:text-lg text-white/40 font-light leading-relaxed max-w-3xl" style="transition-delay:.2s">SRM Institute of Science and Technology, Vadapalani Campus, established in 2004, is a premier constituent campus of the SRM Group of Institutions — one of India's most trusted names in higher education since 1985.</p>
+        </div>
+    </section>
+    <div class="max-w-7xl mx-auto px-6 md:px-12"><div class="gl"></div></div>
+
+    <section class="py-20 md:py-28">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 grid md:grid-cols-2 gap-8">
+            <div class="rv-b stat-card" style="transition-delay:.05s"><div class="w-11 h-11 rounded-xl bg-indigo-500/10 flex items-center justify-center mb-4"><i data-lucide="eye" class="w-5 h-5 text-indigo-400"></i></div><h3 class="text-xl font-medium tracking-tight mb-3">Our Vision</h3><p class="text-sm text-white/40 font-light leading-relaxed">To be a world-class institution that nurtures intellectual curiosity, fosters innovation, and produces globally competitive graduates who contribute meaningfully to society and the advancement of knowledge.</p></div>
+            <div class="rv-b stat-card" style="transition-delay:.1s"><div class="w-11 h-11 rounded-xl bg-teal-500/10 flex items-center justify-center mb-4"><i data-lucide="target" class="w-5 h-5 text-teal-400"></i></div><h3 class="text-xl font-medium tracking-tight mb-3">Our Mission</h3><p class="text-sm text-white/40 font-light leading-relaxed">To impart knowledge through cutting-edge teaching methodologies, promote research and innovation, build industry partnerships, and develop holistic individuals with strong ethical foundations and leadership capabilities.</p></div>
+        </div>
+    </section>
+
+    <section class="py-20 md:py-28 bg-[#030303]">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 grid lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-4 rv-b"><div class="relative"><div class="aspect-[3/4] rounded-2xl overflow-hidden"><img src="https://picsum.photos/seed/director-portrait-srm/600/800.jpg" alt="Director" class="w-full h-full object-cover opacity-60 grayscale hover:grayscale-0 hover:opacity-80 transition-all duration-1000"></div><div class="absolute -bottom-4 -right-4 glass rounded-xl p-3.5 fb"><div class="text-xl font-extralight tracking-tighter">A++</div><div class="text-[8px] font-semibold uppercase tracking-[.2em] text-white/35">NAAC</div></div></div></div>
+            <div class="lg:col-span-8">
+                <span class="rv-t text-[10px] font-semibold uppercase tracking-[.2em] text-indigo-400 mb-3 block">From the Director's Desk</span>
+                <h2 class="rv-t text-2xl md:text-4xl font-medium tracking-tight mb-6" style="transition-delay:.1s">Dr. R. Muralidharan</h2>
+                <div class="rv-b relative mb-6" style="transition-delay:.15s"><span class="qm">"</span><p class="text-sm md:text-base text-white/45 font-light leading-relaxed relative z-10 pl-4">At SRM Vadapalani, we believe education is not merely about degrees — it is about transformation. Our campus has been meticulously designed as an ecosystem where curiosity meets capability. Every laboratory, every smart classroom, and every collaborative space exists to ignite discovery. With 50+ global university partnerships, cutting-edge research facilities, and a faculty composed of accomplished researchers and industry practitioners, we prepare students not just for careers but for leadership in a rapidly evolving world. I invite you to be part of this extraordinary journey.</p></div>
+                <div class="rv-u text-xs text-white/30" style="transition-delay:.25s"><span class="text-white/60 font-medium">Ph.D. (IIT Madras)</span> · 25+ Years in Academia · 80+ Research Papers · 5 Patents</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 md:py-28">
+        <div class="max-w-4xl mx-auto px-6 md:px-12">
+            <div class="text-center mb-14"><span class="rv-t text-[10px] font-semibold uppercase tracking-[.2em] text-indigo-400 mb-3 block">Our Journey</span><h2 class="rv-t text-3xl md:text-4xl font-medium tracking-tight" style="transition-delay:.1s">Key <span class="text-white/35">Milestones</span></h2></div>
+            <div class="relative">
+                <div class="absolute left-[5px] top-2 bottom-2 w-px bg-gradient-to-b from-indigo-500/30 via-indigo-500/10 to-transparent"></div>
+                <div class="space-y-8">
+                    <div class="rv-b flex gap-5" style="transition-delay:.05s"><div class="timeline-dot filled mt-1.5"></div><div><div class="text-[10px] font-semibold uppercase tracking-[.2em] text-indigo-400 mb-1">1985</div><h4 class="text-sm font-medium mb-1">SRM Group Founded</h4><p class="text-xs text-white/35 font-light">Dr. T.R. Paarivendhar establishes SRM Engineering College in Chennai, laying the foundation for what would become one of India's largest educational conglomerates.</p></div></div>
+                    <div class="rv-b flex gap-5" style="transition-delay:.1s"><div class="timeline-dot filled mt-1.5"></div><div><div class="text-[10px] font-semibold uppercase tracking-[.2em] text-indigo-400 mb-1">2004</div><h4 class="text-sm font-medium mb-1">Vadapalani Campus Established</h4><p class="text-xs text-white/35 font-light">SRM Vadapalani campus inaugurated as a specialized center for technology and management education in the heart of Chennai.</p></div></div>
+                    <div class="rv-b flex gap-5" style="transition-delay:.15s"><div class="timeline-dot filled mt-1.5"></div><div><div class="text-[10px] font-semibold uppercase tracking-[.2em] text-indigo-400 mb-1">2012</div><h4 class="text-sm font-medium mb-1">Deemed University Status</h4><p class="text-xs text-white/35 font-light">SRM IST receives full deemed university status from UGC, recognizing its academic excellence and research output.</p></div></div>
+                    <div class="rv-b flex gap-5" style="transition-delay:.2s"><div class="timeline-dot filled mt-1.5"></div><div><div class="text-[10px] font-semibold uppercase tracking-[.2em] text-indigo-400 mb-1">2018</div><h4 class="text-sm font-medium mb-1">NAAC A++ Accreditation</h4><p class="text-xs text-white/35 font-light">Highest NAAC grade awarded, placing SRM among the top 5% of Indian universities in quality assurance.</p></div></div>
+                    <div class="rv-b flex gap-5" style="transition-delay:.25s"><div class="timeline-dot filled mt-1.5"></div><div><div class="text-[10px] font-semibold uppercase tracking-[.2em] text-indigo-400 mb-1">2022</div><h4 class="text-sm font-medium mb-1">NIRF Top 50 Rank</h4><p class="text-xs text-white/35 font-light">SRM IST enters NIRF Top 50 overall ranking, with multiple departments in subject-wise top 100.</p></div></div>
+                    <div class="rv-b flex gap-5" style="transition-delay:.3s"><div class="timeline-dot mt-1.5"></div><div><div class="text-[10px] font-semibold uppercase tracking-[.2em] text-teal-400 mb-1">2025</div><h4 class="text-sm font-medium mb-1">Global Expansion</h4><p class="text-xs text-white/35 font-light">50+ international MoUs, 12.5 LPA highest placement, launch of AI & Quantum Computing research center.</p></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 md:py-28 bg-[#030303]">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="text-center mb-14"><span class="rv-t text-[10px] font-semibold uppercase tracking-[.2em] text-purple-400 mb-3 block">Leadership</span><h2 class="rv-t text-3xl md:text-4xl font-medium tracking-tight" style="transition-delay:.1s">Guiding <span class="text-white/35">Excellence</span></h2></div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="rv-b glass glass-h rounded-2xl p-6 text-center transition-all cursor-pointer" style="transition-delay:.05s"><div class="w-16 h-16 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold text-sm mx-auto mb-3">TP</div><h4 class="text-sm font-medium">Dr. T.R. Paarivendhar</h4><p class="text-[10px] text-white/35 mt-0.5">Founder & Chancellor</p><p class="text-[10px] text-white/20 mt-1">MP · Educationist · Philanthropist</p></div>
+                <div class="rv-b glass glass-h rounded-2xl p-6 text-center transition-all cursor-pointer" style="transition-delay:.1s"><div class="w-16 h-16 rounded-full bg-gradient-to-br from-teal-500 to-emerald-600 flex items-center justify-center text-white font-bold text-sm mx-auto mb-3">PT</div><h4 class="text-sm font-medium">Dr. P. Thangaraju</h4><p class="text-[10px] text-white/35 mt-0.5">Vice Chancellor</p><p class="text-[10px] text-white/20 mt-1">Ph.D. · 30+ Years Experience</p></div>
+                <div class="rv-b glass glass-h rounded-2xl p-6 text-center transition-all cursor-pointer" style="transition-delay:.15s"><div class="w-16 h-16 rounded-full bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center text-white font-bold text-sm mx-auto mb-3">RM</div><h4 class="text-sm font-medium">Dr. R. Muralidharan</h4><p class="text-[10px] text-white/35 mt-0.5">Director, Vadapalani</p><p class="text-[10px] text-white/20 mt-1">Ph.D. IIT-M · 25+ Years</p></div>
+                <div class="rv-b glass glass-h rounded-2xl p-6 text-center transition-all cursor-pointer" style="transition-delay:.2s"><div class="w-16 h-16 rounded-full bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-white font-bold text-sm mx-auto mb-3">SK</div><h4 class="text-sm font-medium">Dr. S. Kumar</h4><p class="text-[10px] text-white/35 mt-0.5">Dean Academics</p><p class="text-[10px] text-white/20 mt-1">Ph.D. · 100+ Papers</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 md:py-28">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="text-center mb-14"><span class="rv-t text-[10px] font-semibold uppercase tracking-[.2em] text-teal-400 mb-3 block">Recognition</span><h2 class="rv-t text-3xl md:text-4xl font-medium tracking-tight" style="transition-delay:.1s">Accreditations & <span class="text-white/35">Rankings</span></h2></div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div class="rv-b stat-card cs cursor-pointer" style="transition-delay:.05s"><div class="flex items-center gap-3 mb-3"><div class="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center"><i data-lucide="shield-check" class="w-5 h-5 text-emerald-400"></i></div><h4 class="text-sm font-medium">NAAC A++</h4></div><p class="text-xs text-white/30 font-light">Highest accreditation grade from National Assessment and Accreditation Council, valid through 2028.</p></div>
+                <div class="rv-b stat-card cs cursor-pointer" style="transition-delay:.1s"><div class="flex items-center gap-3 mb-3"><div class="w-10 h-10 rounded-lg bg-amber-500/10 flex items-center justify-center"><i data-lucide="award" class="w-5 h-5 text-amber-400"></i></div><h4 class="text-sm font-medium">NIRF Top 50</h4></div><p class="text-xs text-white/30 font-light">Ranked among top 50 universities in India by National Institutional Ranking Framework, MHRD.</p></div>
+                <div class="rv-b stat-card cs cursor-pointer" style="transition-delay:.15s"><div class="flex items-center gap-3 mb-3"><div class="w-10 h-10 rounded-lg bg-indigo-500/10 flex items-center justify-center"><i data-lucide="globe" class="w-5 h-5 text-indigo-400"></i></div><h4 class="text-sm font-medium">QS World Rankings</h4></div><p class="text-xs text-white/30 font-light">Listed in QS World University Rankings and QS Asia University Rankings consistently since 2019.</p></div>
+                <div class="rv-b stat-card cs cursor-pointer" style="transition-delay:.2s"><div class="flex items-center gap-3 mb-3"><div class="w-10 h-10 rounded-lg bg-purple-500/10 flex items-center justify-center"><i data-lucide="badge-check" class="w-5 h-5 text-purple-400"></i></div><h4 class="text-sm font-medium">UGC Recognized</h4></div><p class="text-xs text-white/30 font-light">Recognized under Section 2(f) and 12(B) of the UGC Act, 1956. Degrees recognized worldwide.</p></div>
+                <div class="rv-b stat-card cs cursor-pointer" style="transition-delay:.25s"><div class="flex items-center gap-3 mb-3"><div class="w-10 h-10 rounded-lg bg-teal-500/10 flex items-center justify-center"><i data-lucide="check-circle" class="w-5 h-5 text-teal-400"></i></div><h4 class="text-sm font-medium">AICTE Approved</h4></div><p class="text-xs text-white/30 font-light">All technical programs approved by All India Council for Technical Education with mandatory disclosures.</p></div>
+                <div class="rv-b stat-card cs cursor-pointer" style="transition-delay:.3s"><div class="flex items-center gap-3 mb-3"><div class="w-10 h-10 rounded-lg bg-rose-500/10 flex items-center justify-center"><i data-lucide="file-check" class="w-5 h-5 text-rose-400"></i></div><h4 class="text-sm font-medium">ISO 9001:2015</h4></div><p class="text-xs text-white/30 font-light">Certified for quality management systems across all academic and administrative processes.</p></div>
+            </div>
+        </div>
+    </section>
+    <section class="py-20 md:py-28 bg-[#030303]">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="rv-t text-[10px] font-semibold uppercase tracking-[.2em] text-indigo-400 mb-3 block">Campus Calendar</span>
+                    <h2 class="rv-t text-2xl md:text-4xl font-medium tracking-tight">Upcoming <span class="text-white/35">Events</span></h2>
+                </div>
+                <a href="#" onclick="go('contact');return false" class="text-[10px] font-semibold uppercase tracking-[.15em] text-white/35 hover:text-white transition-colors">Plan a visit</a>
+            </div>
+            <div id="homeEvents" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div class="glass rounded-2xl p-6 text-xs text-white/30">Loading events…</div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE: ACADEMICS -->
+<!-- ============================================================ -->
+<div class="page" id="page-academics">
+    <section class="pt-32 pb-16 md:pt-40 md:pb-20"><div class="max-w-7xl mx-auto px-6 md:px-12"><span class="rv-t text-[10px] font-semibold uppercase tracking-[.2em] text-indigo-400 mb-3 block">Academic Programs</span><h1 class="rv-t text-4xl md:text-6xl lg:text-7xl font-semibold tracking-tighter text-glow mb-6" style="transition-delay:.1s">Programs for the <span class="bg-gradient-to-r from-indigo-400 to-teal-400 bg-clip-text text-transparent">Future</span></h1><p class="rv-b text-base text-white/40 font-light max-w-3xl" style="transition-delay:.2s">Industry-aligned curricula co-designed with global academic partners, corporate advisory boards, and leading industry practitioners. Choose from 30+ undergraduate, postgraduate, and doctoral programs.</p></div></section>
+    <div class="max-w-7xl mx-auto px-6 md:px-12"><div class="gl"></div></div>
+
+    <section class="py-16 md:py-24">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="mb-12">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+                    <div>
+                        <span class="text-[10px] font-semibold uppercase tracking-[.2em] text-teal-400 mb-2 block">Live Programme Finder</span>
+                        <h2 class="text-xl md:text-2xl font-medium tracking-tight">Find your <span class="text-white/35">programme</span></h2>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-2 w-full md:w-auto">
+                        <div class="relative">
+                            <i data-lucide="search" class="w-3.5 h-3.5 text-white/30 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                            <input id="programSearch" type="search" placeholder="Search programmes..." class="w-full sm:w-64 bg-white/5 border border-white/10 rounded-full pl-9 pr-4 py-2.5 text-xs text-white placeholder-white/25 focus:outline-none focus:border-indigo-500/50 transition-colors">
+                        </div>
+                        <select id="programCategory" class="bg-white/5 border border-white/10 rounded-full px-4 py-2.5 text-xs text-white/60 focus:outline-none focus:border-indigo-500/50 transition-colors">
+                            <option value="">All categories</option>
+                            <option value="eng">Engineering & Technology</option>
+                            <option value="mgt">Management</option>
+                            <option value="des">Design</option>
+                            <option value="sci">Science & Humanities</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="programResults" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <div class="glass rounded-2xl p-6 text-xs text-white/30">Loading programmes…</div>
+                </div>
+            </div>
+            <div class="flex flex-wrap gap-1 mb-10 border-b border-white/5 pb-px">
+                <button class="tab-b act text-sm font-medium text-white/35 px-4 py-2.5" data-tab="eng">Engineering & Technology</button>
+                <button class="tab-b text-sm font-medium text-white/35 px-4 py-2.5" data-tab="mgt">Management</button>
+                <button class="tab-b text-sm font-medium text-white/35 px-4 py-2.5" data-tab="des">Design</button>
+                <button class="tab-b text-sm font-medium text-white/35 px-4 py-2.5" data-tab="sci">Science & Humanities</button>
+            </div>
+
+            <div class="tab-c act" id="tab-eng">
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <div class="cs glass glass-h rounded-2xl overflow-hidden transition-all cursor-pointer group"><div class="aspect-[16/9] overflow-hidden relative"><img src="https://picsum.photos/seed/btech-cse/800/450.jpg" alt="" class="w-full h-full object-cover opacity-50 group-hover:opacity-75 group-hover:scale-105 transition-all duration-700"><div class="absolute top-3 right-3 glass rounded-full px-2.5 py-0.5 text-[8px] font-semibold text-emerald-400">Popular</div></div><div class="p-5 relative z-10"><span class="text-[9px] font-semibold uppercase tracking-[.15em] text-indigo-400 mb-1 block">B.Tech · 4 Years · 180 Seats</span><h3 class="text-sm font-medium mb-1">Computer Science & Engineering</h3><p class="text-[11px] text-white/30 font-light leading-relaxed mb-3">AI/ML, Cybersecurity, Cloud Computing, Data Science, Full-Stack Development, Blockchain</p><div class="flex gap-2 flex-wrap"><span class="text-[8px] bg-white/5 rounded px-2 py-0.5 text-white/30">TNEA</span><span class="text-[8px] bg-white/5 rounded px-2 py-0.5 text-white/30">SRMJEEE</span><span class="text-[8px] bg-white/5 rounded px-2 py-0.5 text-white/30">Direct</span></div></div></div>
+                    <div class="cs glass glass-h rounded-2xl overflow-hidden transition-all cursor-pointer group"><div class="aspect-[16/9] overflow-hidden"><img src="https://picsum.photos/seed/btech-ece/800/450.jpg" alt="" class="w-full h-full object-cover opacity-50 group-hover:opacity-75 group-hover:scale-105 transition-all duration-700"></div><div class="p-5 relative z-10"><span class="text-[9px] font-semibold uppercase tracking-[.15em] text-purple-400 mb-1 block">B.Tech · 4 Years · 120 Seats</span><h3 class="text-sm font-medium mb-1">Electronics & Communication</h3><p class="text-[11px] text-white/30 font-light leading-relaxed mb-3">VLSI Design, IoT Systems, Signal Processing, Embedded Systems, 5G Technologies</p><div class="flex gap-2 flex-wrap"><span class="text-[8px] bg-white/5 rounded px-2 py-0.5 text-white/30">TNEA</span><span class="text-[8px] bg-white/5 rounded px-2 py-0.5 text-white/30">SRMJEEE</span></div></div></div>
+                    <div class="cs glass glass-h rounded-2xl overflow-hidden transition-all cursor-pointer group"><div class="aspect-[16/9] overflow-hidden"><img src="https://picsum.photos/seed/btech-it/800/450.jpg" alt="" class="w-full h-full object-cover opacity-50 group-hover:opacity-75 group-hover:scale-105 transition-all duration-700"></div><div class="p-5 relative z-10"><span class="text-[9px] font-semibold uppercase tracking-[.15em] text-teal-400 mb-1 block">B.Tech · 4 Years · 120 Seats</span><h3 class="text-sm font-medium mb-1">Information Technology</h3><p class="text-[11px] text-white/30 font-light leading-relaxed mb-3">DevOps, UI/UX Engineering, Enterprise Software, Digital Transformation, Blockchain</p><div class="flex gap-2 flex-wrap"><span class="text-[8px] bg-white/5 rounded px-2 py-0.5 text-white/30">TNEA</span><span class="text-[8px] bg-white/5 rounded px-2 py-0.5 text-white/30">SRMJEEE</span></div></div></div>
+                    <div class="cs glass glass-h rounded-2xl overflow-hidden transition-all cursor-pointer group"><div class="aspect-[16/9] overflow-hidden"><img src="https://picsum.photos/seed/btech-eee/800/450.jpg" alt="" class="w-full h-full object-cover opacity-50 group-hover:opacity-75 group-hover:scale-105 transition-all duration-700"></div><div class="p-5 relative z-10"><span class="text-[9px] font-semibold uppercase tracking-[.15em] text-amber-400 mb-1 block">B.Tech · 4 Years · 60 Seats</span><h3 class="text-sm font-medium mb-1">Electrical & Electronics</h3><p class="text-[11px] text-white/30 font-light leading-relaxed mb-3">Power Systems, Renewable Energy, Smart Grid, Industrial Automation, Electric Vehicles</p><div class="flex gap-2 flex-wrap"><span class="text-[8px] bg-white/5 rounded px-2 py-0.5 text-white/30">TNEA</span></div></div></div>
+                    <div class="cs glass glass-h rounded-2xl overflow-hidden transition-all cursor-pointer group"><div class="aspect-[16/9] overflow-hidden"><img src="https://picsum.photos/seed/btech-mech/800/450.jpg" alt="" class="w-full h-full object-cover opacity-50 group-hover:opacity-75 group-hover:scale-105 transition-all duration-700"></div><div class="p-5 relative z-10"><span class="text-[9px] font-semibold uppercase tracking-[.15em] text-rose-400 mb-1 block">B.Tech · 4 Years · 60 Seats</span><h3 class="text-sm font-medium mb-1">Mechanical Engineering</h3><p class="text-[11px] text-white/30 font-light leading-relaxed mb-3">CAD/CAM, Robotics, 3D Printing, Automotive Engineering, Mechatronics, Thermal Engineering</p><div class="flex gap-2 flex-wrap"><span class="text-[8px] bg-white/5 rounded px-2 py-0.5 text-white/30">TNEA</span><span class="text-[8px] bg-white/5 rounded px-2 py-0.5 text-white/30">SRMJEEE</span></div></div></div>
+                    <div class="cs glass glass-h rounded-2xl overflow-hidden transition-all cursor-pointer group"><div class="aspect-[16/9] overflow-hidden"><img src="https://picsum.photos/seed/mtech-cs/800/450.jpg" alt="" class="w-full h-full object-cover opacity-50 group-hover:opacity-75 group-hover:scale-105 transition-all duration-700"></div><div class="p-5 relative z-10"><span class="text-[9px] font-semibold uppercase tracking-[.15em] text-indigo-400 mb-1 block">M.Tech · 2 Years · 18 Seats</span><h3 class="text-sm font-medium mb-1">Computer Science & Engineering</h3><p class="text-[11px] text-white/30 font-light leading-relaxed mb-3">Advanced AI, Distributed Systems, High-Performance Computing, Network Security</p><div class="flex gap-2 flex-wrap"><span class="text-[8px] bg-white/5 rounded px-2 py-0.5 text-white/30">TANCET</span><span class="text-[8px] bg-white/5 rounded px-2 py-0.5 text-white/30">GATE</span></div></div></div>
+                </div>
+            </div>
+
+            <div class="tab-c" id="tab-mgt">
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <div class="cs glass glass-h rounded-2xl overflow-hidden transition-all cursor-pointer group"><div class="aspect-[16/9] overflow-hidden relative"><img src="https://picsum.photos/seed/mba-gen/800/450.jpg" alt="" class="w-full h-full object-cover opacity-50 group-hover:opacity-75 group-hover:scale-105 transition-all duration-700"><div class="absolute top-3 right-3 glass rounded-full px-2.5 py-0.5 text-[8px] font-semibold text-amber-400">Flagship</div></div><div class="p-5 relative z-10"><span class="text-[9px] font-semibold uppercase tracking-[.15em] text-amber-400 mb-1 block">MBA · 2 Years · 240 Seats</span><h3 class="text-sm font-medium mb-1">Master of Business Administration</h3><p class="text-[11px] text-white/30 font-light leading-relaxed mb-3">Finance, Marketing, HR, Operations, Fintech, Business Analytics, International Business, Digital Marketing</p><div class="flex gap-2 flex-wrap"><span class="text-[8px] bg-white/5 rounded px-2 py-0.5 text-white/30">CAT</span><span class="text-[8px] bg-white/5 rounded px-2 py-0.5 text-white/30">MAT</span><span class="text-[8px] bg-white/5 rounded px-2 py-0.5 text-white/30">TANCET</span><span class="text-[8px] bg-white/5 rounded px-2 py-0.5 text-white/30">Direct</span></div></div></div>
+                    <div class="cs glass glass-h rounded-2xl overflow-hidden transition-all cursor-pointer group"><div class="aspect-[16/9] overflow-hidden"><img src="https://picsum.photos/seed/bba-vada/800/450.jpg" alt="" class="w-full h-full object-cover opacity-50 group-hover:opacity-75 group-hover:scale-105 transition-all duration-700"></div><div class="p-5 relative z-10"><span class="text-[9px] font-semibold uppercase tracking-[.15em] text-indigo-400 mb-1 block">BBA · 3 Years · 120 Seats</span><h3 class="text-sm font-medium mb-1">Bachelor of Business Administration</h3><p class="text-[11px] text-white/30 font-light leading-relaxed mb-3">Digital Marketing, Entrepreneurship, Brand Management, E-Commerce, Startup Leadership</p><div class="flex gap-2 flex-wrap"><span class="text-[8px] bg-white/5 rounded px-2 py-0.5 text-white/30">Merit-Based</span></div></div></div>
+                </div>
+            </div>
+
+            <div class="tab-c" id="tab-des">
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <div class="cs glass glass-h rounded-2xl overflow-hidden transition-all cursor-pointer group"><div class="aspect-[16/9] overflow-hidden"><img src="https://picsum.photos/seed/bdes-ux-vada/800/450.jpg" alt="" class="w-full h-full object-cover opacity-50 group-hover:opacity-75 group-hover:scale-105 transition-all duration-700"></div><div class="p-5 relative z-10"><span class="text-[9px] font-semibold uppercase tracking-[.15em] text-teal-400 mb-1 block">B.Des · 4 Years · 60 Seats</span><h3 class="text-sm font-medium mb-1">UX Design & Interaction Design</h3><p class="text-[11px] text-white/30 font-light leading-relaxed mb-3">Human-Computer Interaction, Design Thinking, Service Design, Motion Graphics, AR/VR Design</p><div class="flex gap-2 flex-wrap"><span class="text-[8px] bg-white/5 rounded px-2 py-0.5 text-white/30">UCEED</span><span class="text-[8px] bg-white/5 rounded px-2 py-0.5 text-white/30">Portfolio</span></div></div></div>
+                </div>
+            </div>
+
+            <div class="tab-c" id="tab-sci">
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <div class="cs glass glass-h rounded-2xl overflow-hidden transition-all cursor-pointer group"><div class="aspect-[16/9] overflow-hidden"><img src="https://picsum.photos/seed/bsc-phy-vada/800/450.jpg" alt="" class="w-full h-full object-cover opacity-50 group-hover:opacity-75 group-hover:scale-105 transition-all duration-700"></div><div class="p-5 relative z-10"><span class="text-[9px] font-semibold uppercase tracking-[.15em] text-purple-400 mb-1 block">B.Sc · 3 Years · 60 Seats</span><h3 class="text-sm font-medium mb-1">Physics / Chemistry / Mathematics</h3><p class="text-[11px] text-white/30 font-light leading-relaxed mb-3">Research-oriented with advanced lab access and industry internship pathways.</p></div></div>
+                    <div class="cs glass glass-h rounded-2xl overflow-hidden transition-all cursor-pointer group"><div class="aspect-[16/9] overflow-hidden"><img src="https://picsum.photos/seed/ba-english-vada/800/450.jpg" alt="" class="w-full h-full object-cover opacity-50 group-hover:opacity-75 group-hover:scale-105 transition-all duration-700"></div><div class="p-5 relative z-10"><span class="text-[9px] font-semibold uppercase tracking-[.15em] text-indigo-400 mb-1 block">BA · 3 Years · 40 Seats</span><h3 class="text-sm font-medium mb-1">English Literature & Communication</h3><p class="text-[11px] text-white/30 font-light leading-relaxed mb-3">Creative Writing, Journalism, Media Studies, Corporate Communication, Content Strategy</p></div></div>
+                    <div class="cs glass glass-h rounded-2xl overflow-hidden transition-all cursor-pointer group"><div class="aspect-[16/9] overflow-hidden"><img src="https://picsum.photos/seed/msc-data-vada/800/450.jpg" alt="" class="w-full h-full object-cover opacity-50 group-hover:opacity-75 group-hover:scale-105 transition-all duration-700"></div><div class="p-5 relative z-10"><span class="text-[9px] font-semibold uppercase tracking-[.15em] text-teal-400 mb-1 block">M.Sc · 2 Years · 30 Seats</span><h3 class="text-sm font-medium mb-1">Data Science & Analytics</h3><p class="text-[11px] text-white/30 font-light leading-relaxed mb-3">Statistical Modeling, Big Data, Machine Learning, Business Intelligence, Research Methods</p></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 md:py-24 bg-[#030303]">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="text-center mb-12"><h2 class="rv-t text-2xl md:text-4xl font-medium tracking-tight">Curriculum <span class="text-white/35">Framework</span></h2></div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="rv-b stat-card text-center" style="transition-delay:.05s"><div class="text-3xl font-extralight tracking-tighter text-indigo-400 mb-2">60%</div><div class="text-xs font-medium text-white/50 mb-1">Core Curriculum</div><p class="text-[10px] text-white/25 font-light">Foundation courses, departmental core, laboratory work</p></div>
+                <div class="rv-b stat-card text-center" style="transition-delay:.1s"><div class="text-3xl font-extralight tracking-tighter text-purple-400 mb-2">20%</div><div class="text-xs font-medium text-white/50 mb-1">Electives & Specializations</div><p class="text-[10px] text-white/25 font-light">Cross-disciplinary electives, open electives, domain specializations</p></div>
+                <div class="rv-b stat-card text-center" style="transition-delay:.15s"><div class="text-3xl font-extralight tracking-tighter text-teal-400 mb-2">15%</div><div class="text-xs font-medium text-white/50 mb-1">Industry Integration</div><p class="text-[10px] text-white/25 font-light">Internships, live projects, industry visits, guest lectures, case studies</p></div>
+                <div class="rv-b stat-card text-center" style="transition-delay:.2s"><div class="text-3xl font-extralight tracking-tighter text-amber-400 mb-2">5%</div><div class="text-xs font-medium text-white/50 mb-1">Holistic Development</div><p class="text-[10px] text-white/25 font-light">Sports, arts, community service, wellness, value education</p></div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE: CAMPUS -->
+<!-- ============================================================ -->
+<div class="page" id="page-campus">
+    <section class="pt-32 pb-16 md:pt-40 md:pb-20"><div class="max-w-7xl mx-auto px-6 md:px-12"><span class="rv-t text-[10px] font-semibold uppercase tracking-[.2em] text-indigo-400 mb-3 block">Infrastructure</span><h1 class="rv-t text-4xl md:text-6xl lg:text-7xl font-semibold tracking-tighter text-glow mb-6" style="transition-delay:.1s">World-Class <span class="bg-gradient-to-r from-indigo-400 to-teal-400 bg-clip-text text-transparent">Campus</span></h1><p class="rv-b text-base text-white/40 font-light max-w-3xl" style="transition-delay:.2s">Spread across 30+ acres in the heart of Chennai, our campus seamlessly blends modern architecture with green spaces to create an inspiring learning environment.</p></div></section>
+    <div class="max-w-7xl mx-auto px-6 md:px-12"><div class="gl"></div></div>
+
+    <section class="py-16 md:py-24">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="grid lg:grid-cols-12 gap-5 mb-5">
+                <div class="rv-b lg:col-span-8 group relative rounded-2xl overflow-hidden h-[350px] md:h-[450px] cursor-pointer cs"><img src="https://picsum.photos/seed/smart-class-vada-campus/1200/700.jpg" alt="" class="w-full h-full object-cover opacity-45 group-hover:opacity-65 group-hover:scale-105 transition-all duration-700"><div class="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/30 to-transparent"></div><div class="absolute bottom-0 left-0 right-0 p-7 md:p-9 relative z-10"><div class="flex items-center gap-1.5 mb-2"><i data-lucide="monitor" class="w-3.5 h-3.5 text-indigo-400"></i><span class="text-[9px] font-semibold uppercase tracking-[.15em] text-indigo-400">Learning</span></div><h3 class="text-xl md:text-2xl font-medium tracking-tight mb-1">AI-Powered Smart Classrooms</h3><p class="text-xs text-white/35 font-light max-w-lg">120+ rooms with 4K displays, real-time analytics, IoT climate control, adaptive lighting.</p></div></div>
+                <div class="rv-b lg:col-span-4 flex flex-col gap-5" style="transition-delay:.1s">
+                    <div class="group relative rounded-2xl overflow-hidden flex-1 min-h-[160px] cursor-pointer cs"><img src="https://picsum.photos/seed/robotics-lab-vada-camp/800/500.jpg" alt="" class="w-full h-full object-cover opacity-45 group-hover:opacity-65 group-hover:scale-105 transition-all duration-700"><div class="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/50 to-transparent"></div><div class="absolute bottom-0 left-0 right-0 p-4 relative z-10"><div class="flex items-center gap-1.5 mb-0.5"><i data-lucide="cpu" class="w-3 h-3 text-purple-400"></i><span class="text-[8px] font-semibold uppercase tracking-[.15em] text-purple-400">R&D</span></div><h4 class="text-sm font-medium">Robotics & AI Lab</h4></div></div>
+                    <div class="group relative rounded-2xl overflow-hidden flex-1 min-h-[160px] cursor-pointer cs"><img src="https://picsum.photos/seed/library-digital-vada/800/500.jpg" alt="" class="w-full h-full object-cover opacity-45 group-hover:opacity-65 group-hover:scale-105 transition-all duration-700"><div class="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/50 to-transparent"></div><div class="absolute bottom-0 left-0 right-0 p-4 relative z-10"><div class="flex items-center gap-1.5 mb-0.5"><i data-lucide="book-open" class="w-3 h-3 text-teal-400"></i><span class="text-[8px] font-semibold uppercase tracking-[.15em] text-teal-400">Knowledge</span></div><h4 class="text-sm font-medium">Digital Library</h4></div></div>
+                </div>
+            </div>
+            <div class="grid md:grid-cols-3 gap-5">
+                <div class="rv-b group relative rounded-2xl overflow-hidden h-[200px] md:h-[230px] cursor-pointer cs" style="transition-delay:.15s"><img src="https://picsum.photos/seed/sports-complex-vada/800/500.jpg" alt="" class="w-full h-full object-cover opacity-45 group-hover:opacity-65 group-hover:scale-105 transition-all duration-700"><div class="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/50 to-transparent"></div><div class="absolute bottom-0 left-0 right-0 p-4 relative z-10"><div class="flex items-center gap-1.5 mb-0.5"><i data-lucide="trophy" class="w-3 h-3 text-amber-400"></i><span class="text-[8px] font-semibold uppercase tracking-[.15em] text-amber-400">Sports</span></div><h4 class="text-sm font-medium">Multi-Sport Complex</h4><p class="text-[10px] text-white/25 mt-0.5">Cricket, Football, Basketball, Swimming, Gym</p></div></div>
+                <div class="rv-b group relative rounded-2xl overflow-hidden h-[200px] md:h-[230px] cursor-pointer cs" style="transition-delay:.2s"><img src="https://picsum.photos/seed/hostel-premium-vada/800/500.jpg" alt="" class="w-full h-full object-cover opacity-45 group-hover:opacity-65 group-hover:scale-105 transition-all duration-700"><div class="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/50 to-transparent"></div><div class="absolute bottom-0 left-0 right-0 p-4 relative z-10"><div class="flex items-center gap-1.5 mb-0.5"><i data-lucide="home" class="w-3 h-3 text-rose-400"></i><span class="text-[8px] font-semibold uppercase tracking-[.15em] text-rose-400">Residential</span></div><h4 class="text-sm font-medium">Premium Hostels</h4><p class="text-[10px] text-white/25 mt-0.5">AC Rooms, Mess, Laundry, 24/7 Security</p></div></div>
+                <div class="rv-b group relative rounded-2xl overflow-hidden h-[200px] md:h-[230px] cursor-pointer cs" style="transition-delay:.25s"><img src="https://picsum.photos/seed/auditorium-grand-vada/800/500.jpg" alt="" class="w-full h-full object-cover opacity-45 group-hover:opacity-65 group-hover:scale-105 transition-all duration-700"><div class="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/50 to-transparent"></div><div class="absolute bottom-0 left-0 right-0 p-4 relative z-10"><div class="flex items-center gap-1.5 mb-0.5"><i data-lucide="mic" class="w-3 h-3 text-indigo-400"></i><span class="text-[8px] font-semibold uppercase tracking-[.15em] text-indigo-400">Events</span></div><h4 class="text-sm font-medium">Grand Auditorium</h4><p class="text-[10px] text-white/25 mt-0.5">2000-Seat, Dolby Sound, LED Walls</p></div></div>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-px bg-white/5 rounded-2xl overflow-hidden mt-10">
+                <div class="bg-[#050505] p-5 text-center"><div class="text-2xl font-extralight tracking-tighter counter-v" data-target="120" data-suffix="+">0</div><div class="text-[8px] font-semibold uppercase tracking-[.2em] text-white/25 mt-1">Smart Classrooms</div></div>
+                <div class="bg-[#050505] p-5 text-center"><div class="text-2xl font-extralight tracking-tighter counter-v" data-target="85" data-suffix="+">0</div><div class="text-[8px] font-semibold uppercase tracking-[.2em] text-white/25 mt-1">Labs</div></div>
+                <div class="bg-[#050505] p-5 text-center"><div class="text-2xl font-extralight tracking-tighter counter-v" data-target="2" data-suffix="L+">0</div><div class="text-[8px] font-semibold uppercase tracking-[.2em] text-white/25 mt-1">Library Books</div></div>
+                <div class="bg-[#050505] p-5 text-center"><div class="text-2xl font-extralight tracking-tighter counter-v" data-target="5" data-suffix=" Gbps">0</div><div class="text-[8px] font-semibold uppercase tracking-[.2em] text-white/25 mt-1">Campus Wi-Fi</div></div>
+            </div>
+            <div class="rv-b flex flex-wrap justify-center gap-2.5 mt-8" style="transition-delay:.1s">
+                <span class="glass rounded-full px-3.5 py-1.5 text-[10px] font-medium text-white/40">Sports Arena</span><span class="glass rounded-full px-3.5 py-1.5 text-[10px] font-medium text-white/40">Research Centers</span><span class="glass rounded-full px-3.5 py-1.5 text-[10px] font-medium text-white/40">Food Court</span><span class="glass rounded-full px-3.5 py-1.5 text-[10px] font-medium text-white/40">Health Center</span><span class="glass rounded-full px-3.5 py-1.5 text-[10px] font-medium text-white/40">Incubation Hub</span><span class="glass rounded-full px-3.5 py-1.5 text-[10px] font-medium text-white/40">ATM & Banking</span><span class="glass rounded-full px-3.5 py-1.5 text-[10px] font-medium text-white/40">Transport</span><span class="glass rounded-full px-3.5 py-1.5 text-[10px] font-medium text-white/40">Cafeteria</span>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE: PLACEMENTS -->
+<!-- ============================================================ -->
+<div class="page" id="page-placements">
+    <section class="pt-32 pb-16 md:pt-40 md:pb-20 bg-[#030303]"><div class="max-w-7xl mx-auto px-6 md:px-12"><span class="rv-t text-[10px] font-semibold uppercase tracking-[.2em] text-emerald-400 mb-3 block">Placement Cell</span><h1 class="rv-t text-4xl md:text-6xl lg:text-7xl font-semibold tracking-tighter text-glow mb-6" style="transition-delay:.1s">Careers That <span class="bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent">Define Success</span></h1><p class="rv-b text-base text-white/40 font-light max-w-3xl" style="transition-delay:.2s">Our Corporate Relations & Placement Cell operates year-round with a structured 4-semester training program, mock interviews, and 250+ company connections.</p></div></section>
+
+    <section class="py-16 md:py-24 bg-[#030303]">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-16">
+                <div class="rv-b stat-card text-center" style="transition-delay:.05s"><div class="text-4xl font-extralight tracking-tighter text-white counter-v" data-target="250" data-suffix="+">0</div><div class="text-[9px] font-semibold uppercase tracking-[.2em] text-white/30 mt-2">Recruiting Partners</div></div>
+                <div class="rv-b stat-card text-center" style="transition-delay:.1s"><div class="text-4xl font-extralight tracking-tighter text-white counter-v" data-target="12.5" data-suffix=" LPA">0</div><div class="text-[9px] font-semibold uppercase tracking-[.2em] text-white/30 mt-2">Highest Package</div></div>
+                <div class="rv-b stat-card text-center" style="transition-delay:.15s"><div class="text-4xl font-extralight tracking-tighter text-white counter-v" data-target="6.2" data-suffix=" LPA">0</div><div class="text-[9px] font-semibold uppercase tracking-[.2em] text-white/30 mt-2">Average CTC</div></div>
+                <div class="rv-b stat-card text-center" style="transition-delay:.2s"><div class="text-4xl font-extralight tracking-tighter text-white counter-v" data-target="96" data-suffix="%">0</div><div class="text-[9px] font-semibold uppercase tracking-[.2em] text-white/30 mt-2">Placement Rate</div></div>
+            </div>
+            <div class="space-y-5 mb-16">
+                <div class="rv-b" style="transition-delay:.1s"><div class="flex justify-between mb-1.5"><span class="text-sm text-white/40">Placement Rate</span><span class="text-xl font-extralight tracking-tighter">96%</span></div><div class="h-1.5 rounded-full bg-white/5 overflow-hidden"><div class="s-bar h-full rounded-full bg-gradient-to-r from-indigo-500 to-purple-500" style="width:96%"></div></div></div>
+                <div class="rv-b" style="transition-delay:.15s"><div class="flex justify-between mb-1.5"><span class="text-sm text-white/40">Average CTC</span><span class="text-xl font-extralight tracking-tighter">6.2 LPA</span></div><div class="h-1.5 rounded-full bg-white/5 overflow-hidden"><div class="s-bar h-full rounded-full bg-gradient-to-r from-purple-500 to-teal-400" style="width:62%"></div></div></div>
+                <div class="rv-b" style="transition-delay:.2s"><div class="flex justify-between mb-1.5"><span class="text-sm text-white/40">Dream Offers >10 LPA</span><span class="text-xl font-extralight tracking-tighter">34%</span></div><div class="h-1.5 rounded-full bg-white/5 overflow-hidden"><div class="s-bar h-full rounded-full bg-gradient-to-r from-teal-400 to-emerald-400" style="width:34%"></div></div></div>
+                <div class="rv-b" style="transition-delay:.25s"><div class="flex justify-between mb-1.5"><span class="text-sm text-white/40">Super Dream >20 LPA</span><span class="text-xl font-extralight tracking-tighter">8%</span></div><div class="h-1.5 rounded-full bg-white/5 overflow-hidden"><div class="s-bar h-full rounded-full bg-gradient-to-r from-emerald-400 to-amber-400" style="width:8%"></div></div></div>
+            </div>
+
+            <div class="rv-b glass rounded-2xl p-6 md:p-8 mb-16" style="transition-delay:.1s">
+                <h3 class="text-lg font-medium tracking-tight mb-6">Placement Training Process</h3>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <div class="flex gap-3"><div class="w-8 h-8 rounded-lg bg-indigo-500/10 flex items-center justify-center flex-shrink-0 text-xs font-bold text-indigo-400">1</div><div><div class="text-sm font-medium mb-0.5">Foundation</div><p class="text-[10px] text-white/30 font-light">Aptitude, Reasoning, Verbal Ability (Sem 3-4)</p></div></div>
+                    <div class="flex gap-3"><div class="w-8 h-8 rounded-lg bg-purple-500/10 flex items-center justify-center flex-shrink-0 text-xs font-bold text-purple-400">2</div><div><div class="text-sm font-medium mb-0.5">Technical</div><p class="text-[10px] text-white/30 font-light">Coding, Domain Skills, Certification Prep (Sem 5)</p></div></div>
+                    <div class="flex gap-3"><div class="w-8 h-8 rounded-lg bg-teal-500/10 flex items-center justify-center flex-shrink-0 text-xs font-bold text-teal-400">3</div><div><div class="text-sm font-medium mb-0.5">Soft Skills</div><p class="text-[10px] text-white/30 font-light">Communication, GD, Presentation, Resume Building (Sem 6)</p></div></div>
+                    <div class="flex gap-3"><div class="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center flex-shrink-0 text-xs font-bold text-amber-400">4</div><div><div class="text-sm font-medium mb-0.5">Final Prep</div><p class="text-[10px] text-white/30 font-light">Mock Interviews, Company-Specific Training, Mock Tests (Sem 7-8)</p></div></div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-5">
+                <div class="rv-b glass rounded-2xl p-6" style="transition-delay:.1s"><div class="flex items-start gap-3 mb-3"><div class="w-9 h-9 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white text-[10px] font-bold flex-shrink-0">PK</div><div><p class="text-xs text-white/45 font-light italic leading-relaxed">"The placement training was systematic — from aptitude to technical rounds to HR prep. Cracked Google in 4th semester."</p><div class="text-[11px] font-medium text-white/60 mt-2">Priya Krishnan</div><div class="text-[9px] text-white/25">SWE, Google · CSE '24</div></div></div></div>
+                <div class="rv-b glass rounded-2xl p-6" style="transition-delay:.15s"><div class="flex items-start gap-3 mb-3"><div class="w-9 h-9 rounded-full bg-gradient-to-br from-teal-500 to-emerald-600 flex items-center justify-center text-white text-[10px] font-bold flex-shrink-0">AR</div><div><p class="text-xs text-white/45 font-light italic leading-relaxed">"SRM's MBA placement cell connected me with Deloitte through a pre-placement talk. The case study prep sessions were invaluable."</p><div class="text-[11px] font-medium text-white/60 mt-2">Arun Rajesh</div><div class="text-[9px] text-white/25">Consultant, Deloitte · MBA '24</div></div></div></div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE: RESEARCH -->
+<!-- ============================================================ -->
+<div class="page" id="page-research">
+    <section class="pt-32 pb-16 md:pt-40 md:pb-20"><div class="max-w-7xl mx-auto px-6 md:px-12"><span class="rv-t text-[10px] font-semibold uppercase tracking-[.2em] text-purple-400 mb-3 block">Research & Innovation</span><h1 class="rv-t text-4xl md:text-6xl lg:text-7xl font-semibold tracking-tighter text-glow mb-6" style="transition-delay:.1s">Pushing the <span class="bg-gradient-to-r from-purple-400 to-indigo-400 bg-clip-text text-transparent">Boundaries</span></h1><p class="rv-b text-base text-white/40 font-light max-w-3xl" style="transition-delay:.2s">SRM Vadapalani is home to 15+ research centers, 200+ funded projects, and a thriving PhD program. Our faculty and students publish 500+ papers annually in top-tier journals.</p></div></section>
+    <div class="max-w-7xl mx-auto px-6 md:px-12"><div class="gl"></div></div>
+    <section class="py-16 md:py-24">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-16">
+                <div class="rv-b stat-card text-center" style="transition-delay:.05s"><div class="text-3xl font-extralight tracking-tighter counter-v" data-target="15" data-suffix="+">0</div><div class="text-[9px] font-semibold uppercase tracking-[.2em] text-white/30 mt-2">Research Centers</div></div>
+                <div class="rv-b stat-card text-center" style="transition-delay:.1s"><div class="text-3xl font-extralight tracking-tighter counter-v" data-target="200" data-suffix="+">0</div><div class="text-[9px] font-semibold uppercase tracking-[.2em] text-white/30 mt-2">Funded Projects</div></div>
+                <div class="rv-b stat-card text-center" style="transition-delay:.15s"><div class="text-3xl font-extralight tracking-tighter counter-v" data-target="500" data-suffix="+">0</div><div class="text-[9px] font-semibold uppercase tracking-[.2em] text-white/30 mt-2">Papers/Year</div></div>
+                <div class="rv-b stat-card text-center" style="transition-delay:.2s"><div class="text-3xl font-extralight tracking-tighter counter-v" data-target="45" data-suffix=" Cr">0</div><div class="text-[9px] font-semibold uppercase tracking-[.2em] text-white/30 mt-2">Research Funding</div></div>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div class="rv-b stat-card cs cursor-pointer" style="transition-delay:.05s"><div class="w-10 h-10 rounded-xl bg-indigo-500/10 flex items-center justify-center mb-3 relative z-10"><i data-lucide="brain" class="w-5 h-5 text-indigo-400"></i></div><h3 class="text-sm font-medium mb-2 relative z-10">AI & Machine Learning Lab</h3><p class="text-[11px] text-white/30 font-light leading-relaxed relative z-10">Deep learning, NLP, computer vision, reinforcement learning. Collaborations with Google Research and IIT Madras.</p></div>
+                <div class="rv-b stat-card cs cursor-pointer" style="transition-delay:.1s"><div class="w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center mb-3 relative z-10"><i data-lucide="dna" class="w-5 h-5 text-purple-400"></i></div><h3 class="text-sm font-medium mb-2 relative z-10">Biomedical Research Center</h3><p class="text-[11px] text-white/30 font-light leading-relaxed relative z-10">Computational biology, drug discovery, bioinformatics, healthcare AI. DBT and DST funded projects.</p></div>
+                <div class="rv-b stat-card cs cursor-pointer" style="transition-delay:.15s"><div class="w-10 h-10 rounded-xl bg-teal-500/10 flex items-center justify-center mb-3 relative z-10"><i data-lucide="zap" class="w-5 h-5 text-teal-400"></i></div><h3 class="text-sm font-medium mb-2 relative z-10">IoT & Cybersecurity Center</h3><p class="text-[11px] text-white/30 font-light leading-relaxed relative z-10">Network security, blockchain, smart city solutions, 5G security. MeitY funded research grants.</p></div>
+                <div class="rv-b stat-card cs cursor-pointer" style="transition-delay:.2s"><div class="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center mb-3 relative z-10"><i data-lucide="leaf" class="w-5 h-5 text-amber-400"></i></div><h3 class="text-sm font-medium mb-2 relative z-10">Clean Energy Lab</h3><p class="text-[11px] text-white/30 font-light leading-relaxed relative z-10">Solar cells, energy storage, green hydrogen, sustainable materials. MNRE collaborative projects.</p></div>
+                <div class="rv-b stat-card cs cursor-pointer" style="transition-delay:.25s"><div class="w-10 h-10 rounded-xl bg-rose-500/10 flex items-center justify-center mb-3 relative z-10"><i data-lucide="atom" class="w-5 h-5 text-rose-400"></i></div><h3 class="text-sm font-medium mb-2 relative z-10">Quantum Computing Initiative</h3><p class="text-[11px] text-white/30 font-light leading-relaxed relative z-10">Quantum algorithms, error correction, quantum machine learning. Launched 2024 with ISRO partnership.</p></div>
+                <div class="rv-b stat-card cs cursor-pointer" style="transition-delay:.3s"><div class="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center mb-3 relative z-10"><i data-lucide="flask-conical" class="w-5 h-5 text-emerald-400"></i></div><h3 class="text-sm font-medium mb-2 relative z-10">Materials Science Lab</h3><p class="text-[11px] text-white/30 font-light leading-relaxed relative z-10">Nanomaterials, polymers, composites, 3D printing materials. SERB and DRDO funded projects.</p></div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE: ADMISSIONS -->
+<!-- ============================================================ -->
+<div class="page" id="page-admissions">
+    <section class="pt-32 pb-16 md:pt-40 md:pb-20 relative overflow-hidden">
+        <div class="aurora" style="width:40vw;height:40vw;top:0;right:-15%;background:var(--aurora-1);filter:blur(100px);opacity:.08;animation-delay:-3s"></div>
+        <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+            <div class="flex flex-wrap items-center gap-2.5 mb-5 rv-t"><span class="glass rounded-full px-3.5 py-1 text-[9px] font-semibold uppercase tracking-[.15em] text-emerald-400 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 pd"></span>Open Now</span><span class="text-[10px] text-white/30 font-medium">Session 2025–26</span></div>
+            <h1 class="rv-t text-4xl md:text-6xl lg:text-7xl font-semibold tracking-tighter text-glow mb-6" style="transition-delay:.1s">Admissions <span class="bg-gradient-to-r from-indigo-400 to-teal-400 bg-clip-text text-transparent">2025–26</span></h1>
+            <p class="rv-b text-base text-white/40 font-light max-w-3xl mb-10" style="transition-delay:.2s">Multiple pathways to join SRM Vadapalani. Choose your entrance exam or apply through merit. We believe talent should never be limited by access.</p>
+            <div class="rv-u flex flex-wrap gap-3" style="transition-delay:.3s">
+                <button onclick="showToast('Redirecting to application portal...')" class="group inline-flex items-center gap-2.5 bg-white text-black text-[11px] font-bold uppercase tracking-widest px-7 py-3.5 rounded-full hover:bg-indigo-50 hover:scale-105 transition-all shadow-2xl shadow-white/5">Apply Online <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i></button>
+                <button onclick="showToast('Downloading brochure...')" class="group inline-flex items-center gap-2.5 glass glass-h text-white text-[11px] font-bold uppercase tracking-widest px-7 py-3.5 rounded-full transition-all"><i data-lucide="download" class="w-3.5 h-3.5"></i>E-Brochure</button>
+            </div>
+        </div>
+    </section>
+    <div class="max-w-7xl mx-auto px-6 md:px-12"><div class="gl"></div></div>
+
+    <section class="py-16 md:py-24">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="grid lg:grid-cols-2 gap-8 items-start">
+                <div class="rv-b">
+                    <span class="text-[10px] font-semibold uppercase tracking-[.2em] text-emerald-400 mb-3 block">Admission Enquiry</span>
+                    <h2 class="text-2xl md:text-3xl font-medium tracking-tight mb-4">Talk to an <span class="text-white/35">admissions counsellor</span></h2>
+                    <p class="text-xs text-white/35 font-light leading-relaxed mb-6">Share your details and our team will get back within two working days. You can also call +91 44 4392 3333.</p>
+                    <ul class="space-y-3 text-xs text-white/40 font-light">
+                        <li class="flex items-center gap-2"><i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-400"></i>Personalised programme guidance</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-400"></i>Scholarship and fee counselling</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-400"></i>Campus visit scheduling</li>
+                    </ul>
+                </div>
+                <form id="enquiryForm" class="rv-b glass rounded-2xl p-6 md:p-8" novalidate>
+                    <div class="grid sm:grid-cols-2 gap-4 mb-4">
+                        <div><label class="text-[10px] font-semibold uppercase tracking-[.15em] text-white/40 mb-1.5 block">Full Name</label><input required name="name" type="text" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-white/20 focus:outline-none focus:border-indigo-500/50 transition-colors" placeholder="John Doe"></div>
+                        <div><label class="text-[10px] font-semibold uppercase tracking-[.15em] text-white/40 mb-1.5 block">Email</label><input required name="email" type="email" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-white/20 focus:outline-none focus:border-indigo-500/50 transition-colors" placeholder="john@email.com"></div>
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-4 mb-4">
+                        <div><label class="text-[10px] font-semibold uppercase tracking-[.15em] text-white/40 mb-1.5 block">Phone</label><input name="phone" type="tel" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-white/20 focus:outline-none focus:border-indigo-500/50 transition-colors" placeholder="+91 98765 43210"></div>
+                        <div><label class="text-[10px] font-semibold uppercase tracking-[.15em] text-white/40 mb-1.5 block">Programme</label><select name="program" id="enquiryProgram" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white/60 focus:outline-none focus:border-indigo-500/50 transition-colors"><option value="">Select a programme</option></select></div>
+                    </div>
+                    <div class="mb-4"><label class="text-[10px] font-semibold uppercase tracking-[.15em] text-white/40 mb-1.5 block">Current Qualification</label><input name="qualification" type="text" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-white/20 focus:outline-none focus:border-indigo-500/50 transition-colors" placeholder="e.g. 12th standard, B.Sc"></div>
+                    <div class="mb-5"><label class="text-[10px] font-semibold uppercase tracking-[.15em] text-white/40 mb-1.5 block">Message</label><textarea name="message" rows="3" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-white/20 focus:outline-none focus:border-indigo-500/50 transition-colors resize-none" placeholder="Tell us what you would like to know..."></textarea></div>
+                    <button type="submit" class="w-full inline-flex items-center justify-center gap-2 bg-white text-black text-[11px] font-bold uppercase tracking-widest px-6 py-3 rounded-full hover:bg-indigo-50 hover:scale-[1.02] transition-all">Request a Callback <i data-lucide="phone-call" class="w-3.5 h-3.5"></i></button>
+                    <p id="enquiryStatus" class="text-[10px] mt-3 hidden"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 md:py-24">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <h2 class="rv-t text-2xl md:text-3xl font-medium tracking-tight mb-10">Entrance <span class="text-white/35">Pathways</span></h2>
+            <div class="grid md:grid-cols-2 gap-5 mb-16">
+                <div class="rv-b stat-card" style="transition-delay:.05s"><div class="flex items-center gap-3 mb-3"><div class="w-10 h-10 rounded-xl bg-indigo-500/10 flex items-center justify-center"><i data-lucide="pen-tool" class="w-5 h-5 text-indigo-400"></i></div><h3 class="text-sm font-medium">SRMJEEE</h3></div><p class="text-xs text-white/30 font-light mb-3">SRM Joint Engineering Entrance Exam — national level online test for B.Tech admissions. 150 questions, 2.5 hours.</p><div class="flex gap-2 flex-wrap"><span class="text-[8px] bg-indigo-500/10 text-indigo-400 rounded px-2 py-0.5">B.Tech</span><span class="text-[8px] bg-white/5 text-white/30 rounded px-2 py-0.5">April 2025</span><span class="text-[8px] bg-white/5 text-white/30 rounded px-2 py-0.5">All India</span></div></div>
+                <div class="rv-b stat-card" style="transition-delay:.1s"><div class="flex items-center gap-3 mb-3"><div class="w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center"><i data-lucide="file-text" class="w-5 h-5 text-purple-400"></i></div><h3 class="text-sm font-medium">TNEA Counseling</h3></div><p class="text-xs text-white/30 font-light mb-3">Tamil Nadu Engineering Admissions through Anna University counseling based on 12th marks.</p><div class="flex gap-2 flex-wrap"><span class="text-[8px] bg-purple-500/10 text-purple-400 rounded px-2 py-0.5">B.Tech</span><span class="text-[8px] bg-white/5 text-white/30 rounded px-2 py-0.5">June 2025</span><span class="text-[8px] bg-white/5 text-white/30 rounded px-2 py-0.5">Tamil Nadu</span></div></div>
+                <div class="rv-b stat-card" style="transition-delay:.15s"><div class="flex items-center gap-3 mb-3"><div class="w-10 h-10 rounded-xl bg-teal-500/10 flex items-center justify-center"><i data-lucide="bar-chart-3" class="w-5 h-5 text-teal-400"></i></div><h3 class="text-sm font-medium">CAT / MAT / TANCET</h3></div><p class="text-xs text-white/30 font-light mb-3">National/State level management entrance scores accepted for MBA admissions. GD + PI rounds follow.</p><div class="flex gap-2 flex-wrap"><span class="text-[8px] bg-teal-500/10 text-teal-400 rounded px-2 py-0.5">MBA</span><span class="text-[8px] bg-white/5 text-white/30 rounded px-2 py-0.5">Rolling</span><span class="text-[8px] bg-white/5 text-white/30 rounded px-2 py-0.5">All India</span></div></div>
+                <div class="rv-b stat-card" style="transition-delay:.2s"><div class="flex items-center gap-3 mb-3"><div class="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center"><i data-lucide="check-circle" class="w-5 h-5 text-amber-400"></i></div><h3 class="text-sm font-medium">Direct / Management Quota</h3></div><p class="text-xs text-white/30 font-light mb-3">Merit-based direct admissions available for select programs. Contact admissions office for eligibility criteria.</p><div class="flex gap-2 flex-wrap"><span class="text-[8px] bg-amber-500/10 text-amber-400 rounded px-2 py-0.5">All Programs</span><span class="text-[8px] bg-white/5 text-white/30 rounded px-2 py-0.5">Rolling</span></div></div>
+            </div>
+
+            <h2 class="rv-t text-2xl md:text-3xl font-medium tracking-tight mb-8">Important <span class="text-white/35">Dates</span></h2>
+            <div class="rv-b glass rounded-2xl overflow-hidden mb-16" style="transition-delay:.1s">
+                <div class="grid grid-cols-3 md:grid-cols-4 gap-px bg-white/5 text-center">
+                    <div class="bg-[#0a0a0a] p-4"><div class="text-[9px] font-semibold uppercase tracking-[.15em] text-white/25 mb-1">Event</div></div>
+                    <div class="bg-[#0a0a0a] p-4"><div class="text-[9px] font-semibold uppercase tracking-[.15em] text-white/25 mb-1">Start Date</div></div>
+                    <div class="bg-[#0a0a0a] p-4 hidden md:block"><div class="text-[9px] font-semibold uppercase tracking-[.15em] text-white/25 mb-1">End Date</div></div>
+                    <div class="bg-[#0a0a0a] p-4"><div class="text-[9px] font-semibold uppercase tracking-[.15em] text-white/25 mb-1">Status</div></div>
+                </div>
+                <div class="grid grid-cols-3 md:grid-cols-4 gap-px bg-white/5 text-center">
+                    <div class="bg-[#050505] p-4 text-xs text-white/60 text-left">SRMJEEE Registration</div>
+                    <div class="bg-[#050505] p-4 text-xs text-white/40">Nov 2024</div>
+                    <div class="bg-[#050505] p-4 text-xs text-white/40 hidden md:block">Mar 2025</div>
+                    <div class="bg-[#050505] p-4"><span class="text-[9px] bg-emerald-500/10 text-emerald-400 rounded-full px-2.5 py-0.5">Closed</span></div>
+                </div>
+                <div class="grid grid-cols-3 md:grid-cols-4 gap-px bg-white/5 text-center">
+                    <div class="bg-[#050505] p-4 text-xs text-white/60 text-left">SRMJEEE Exam</div>
+                    <div class="bg-[#050505] p-4 text-xs text-white/40">Apr 2025</div>
+                    <div class="bg-[#050505] p-4 text-xs text-white/40 hidden md:block">Apr 2025</div>
+                    <div class="bg-[#050505] p-4"><span class="text-[9px] bg-amber-500/10 text-amber-400 rounded-full px-2.5 py-0.5">Upcoming</span></div>
+                </div>
+                <div class="grid grid-cols-3 md:grid-cols-4 gap-px bg-white/5 text-center">
+                    <div class="bg-[#050505] p-4 text-xs text-white/60 text-left">Counseling Phase 1</div>
+                    <div class="bg-[#050505] p-4 text-xs text-white/40">May 2025</div>
+                    <div class="bg-[#050505] p-4 text-xs text-white/40 hidden md:block">Jun 2025</div>
+                    <div class="bg-[#050505] p-4"><span class="text-[9px] bg-white/5 text-white/30 rounded-full px-2.5 py-0.5">Scheduled</span></div>
+                </div>
+                <div class="grid grid-cols-3 md:grid-cols-4 gap-px bg-white/5 text-center">
+                    <div class="bg-[#050505] p-4 text-xs text-white/60 text-left">Direct Admissions</div>
+                    <div class="bg-[#050505] p-4 text-xs text-white/40">Apr 2025</div>
+                    <div class="bg-[#050505] p-4 text-xs text-white/40 hidden md:block">Jul 2025</div>
+                    <div class="bg-[#050505] p-4"><span class="text-[9px] bg-emerald-500/10 text-emerald-400 rounded-full px-2.5 py-0.5">Open</span></div>
+                </div>
+                <div class="grid grid-cols-3 md:grid-cols-4 gap-px bg-white/5 text-center">
+                    <div class="bg-[#050505] p-4 text-xs text-white/60 text-left">Session Begins</div>
+                    <div class="bg-[#050505] p-4 text-xs text-white/40">Aug 2025</div>
+                    <div class="bg-[#050505] p-4 text-xs text-white/40 hidden md:block">—</div>
+                    <div class="bg-[#050505] p-4"><span class="text-[9px] bg-white/5 text-white/30 rounded-full px-2.5 py-0.5">Scheduled</span></div>
+                </div>
+            </div>
+
+            <h2 class="rv-t text-2xl md:text-3xl font-medium tracking-tight mb-8">Scholarships & <span class="text-white/35">Financial Aid</span></h2>
+            <div class="rv-b space-y-2 mb-16" style="transition-delay:.1s">
+                <div class="acc-item glass rounded-xl overflow-hidden">
+                    <button class="w-full flex items-center justify-between p-5 text-left" onclick="this.parentElement.classList.toggle('open')"><span class="text-sm font-medium">SRM Merit Scholarship — 100% Tuition Waiver</span><i data-lucide="plus" class="w-4 h-4 text-white/30 acc-icon flex-shrink-0"></i></button>
+                    <div class="acc-body"><div class="px-5 pb-5 text-xs text-white/35 font-light leading-relaxed">Awarded to top 5% of incoming students based on SRMJEEE rank. Covers full tuition for all 4 years. Renewable annually with 8.0+ CGPA.</div></div>
+                </div>
+                <div class="acc-item glass rounded-xl overflow-hidden">
+                    <button class="w-full flex items-center justify-between p-5 text-left" onclick="this.parentElement.classList.toggle('open')"><span class="text-sm font-medium">SRM Founder's Scholarship — 50% Waiver</span><i data-lucide="plus" class="w-4 h-4 text-white/30 acc-icon flex-shrink-0"></i></button>
+                    <div class="acc-body"><div class="px-5 pb-5 text-xs text-white/35 font-light leading-relaxed">For students scoring above 90% in 12th standard. 50% tuition waiver for first year, extendable based on academic performance.</div></div>
+                </div>
+                <div class="acc-item glass rounded-xl overflow-hidden">
+                    <button class="w-full flex items-center justify-between p-5 text-left" onclick="this.parentElement.classList.toggle('open')"><span class="text-sm font-medium">Sports Excellence Scholarship</span><i data-lucide="plus" class="w-4 h-4 text-white/30 acc-icon flex-shrink-0"></i></button>
+                    <div class="acc-body"><div class="px-5 pb-5 text-xs text-white/35 font-light leading-relaxed">For national/state level sports persons. Up to 75% tuition waiver. Requires verification of achievements and continued sports participation.</div></div>
+                </div>
+                <div class="acc-item glass rounded-xl overflow-hidden">
+                    <button class="w-full flex items-center justify-between p-5 text-left" onclick="this.parentElement.classList.toggle('open')"><span class="text-sm font-medium">Financial Aid & EMI Options</span><i data-lucide="plus" class="w-4 h-4 text-white/30 acc-icon flex-shrink-0"></i></button>
+                    <div class="acc-body"><div class="px-5 pb-5 text-xs text-white/35 font-light leading-relaxed">Need-based financial assistance for economically weaker sections. Zero-interest EMI options available through partner banks. Education loan facilitation desk on campus.</div></div>
+                </div>
+            </div>
+
+            <h2 class="rv-t text-2xl md:text-3xl font-medium tracking-tight mb-8">Fee Structure <span class="text-white/35">(Indicative)</span></h2>
+            <div class="rv-b glass rounded-2xl overflow-hidden" style="transition-delay:.1s">
+                <div class="grid grid-cols-3 gap-px bg-white/5 text-center">
+                    <div class="bg-[#0a0a0a] p-4 text-[9px] font-semibold uppercase tracking-[.15em] text-white/25">Program</div>
+                    <div class="bg-[#0a0a0a] p-4 text-[9px] font-semibold uppercase tracking-[.15em] text-white/25">Per Year</div>
+                    <div class="bg-[#0a0a0a] p-4 text-[9px] font-semibold uppercase tracking-[.15em] text-white/25">Total (4/2 Yrs)</div>
+                </div>
+                <div class="grid grid-cols-3 gap-px bg-white/5 text-center"><div class="bg-[#050505] p-4 text-xs text-white/60 text-left">B.Tech CSE</div><div class="bg-[#050505] p-4 text-xs text-white/40">Rs.2.50 L</div><div class="bg-[#050505] p-4 text-xs text-white/40">Rs.10.00 L</div></div>
+                <div class="grid grid-cols-3 gap-px bg-white/5 text-center"><div class="bg-[#050505] p-4 text-xs text-white/60 text-left">B.Tech ECE/IT</div><div class="bg-[#050505] p-4 text-xs text-white/40">Rs.2.25 L</div><div class="bg-[#050505] p-4 text-xs text-white/40">Rs.9.00 L</div></div>
+                <div class="grid grid-cols-3 gap-px bg-white/5 text-center"><div class="bg-[#050505] p-4 text-xs text-white/60 text-left">B.Tech EEE/Mech</div><div class="bg-[#050505] p-4 text-xs text-white/40">Rs.2.00 L</div><div class="bg-[#050505] p-4 text-xs text-white/40">Rs.8.00 L</div></div>
+                <div class="grid grid-cols-3 gap-px bg-white/5 text-center"><div class="bg-[#050505] p-4 text-xs text-white/60 text-left">MBA</div><div class="bg-[#050505] p-4 text-xs text-white/40">Rs.3.50 L</div><div class="bg-[#050505] p-4 text-xs text-white/40">Rs.7.00 L</div></div>
+                <div class="grid grid-cols-3 gap-px bg-white/5 text-center"><div class="bg-[#050505] p-4 text-xs text-white/60 text-left">B.Des</div><div class="bg-[#050505] p-4 text-xs text-white/40">Rs.2.75 L</div><div class="bg-[#050505] p-4 text-xs text-white/40">Rs.11.00 L</div></div>
+                <div class="grid grid-cols-3 gap-px bg-white/5 text-center"><div class="bg-[#050505] p-4 text-xs text-white/60 text-left">B.Sc / BA</div><div class="bg-[#050505] p-4 text-xs text-white/40">Rs.1.20 L</div><div class="bg-[#050505] p-4 text-xs text-white/40">Rs.3.60 L</div></div>
+                <div class="grid grid-cols-3 gap-px bg-white/5 text-center"><div class="bg-[#050505] p-4 text-xs text-white/60 text-left">Hostel (AC)</div><div class="bg-[#050505] p-4 text-xs text-white/40">Rs.1.80 L</div><div class="bg-[#050505] p-4 text-xs text-white/40">—</div></div>
+            </div>
+            <p class="text-[10px] text-white/25 font-light mt-3 text-center">Fees are indicative and subject to revision. Hostel fees include accommodation, mess, and utilities. Scholarships applicable on tuition component only.</p>
+        </div>
+    </section>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE: CONTACT -->
+<!-- ============================================================ -->
+<div class="page" id="page-contact">
+    <section class="pt-32 pb-16 md:pt-40 md:pb-20"><div class="max-w-7xl mx-auto px-6 md:px-12"><span class="rv-t text-[10px] font-semibold uppercase tracking-[.2em] text-indigo-400 mb-3 block">Get in Touch</span><h1 class="rv-t text-4xl md:text-6xl lg:text-7xl font-semibold tracking-tighter text-glow mb-6" style="transition-delay:.1s">Contact <span class="bg-gradient-to-r from-indigo-400 to-teal-400 bg-clip-text text-transparent">Us</span></h1><p class="rv-b text-base text-white/40 font-light max-w-3xl" style="transition-delay:.2s">Have questions about admissions, programs, or campus life? Our team is here to help you every step of the way.</p></div></section>
+    <div class="max-w-7xl mx-auto px-6 md:px-12"><div class="gl"></div></div>
+
+    <section class="py-16 md:py-24">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5 mb-16">
+                <div class="rv-b stat-card" style="transition-delay:.05s"><div class="w-10 h-10 rounded-xl bg-indigo-500/10 flex items-center justify-center mb-3"><i data-lucide="map-pin" class="w-5 h-5 text-indigo-400"></i></div><h3 class="text-sm font-medium mb-1">Address</h3><p class="text-[11px] text-white/30 font-light leading-relaxed">SRM Institute of Science and Technology<br>Vadapalani Campus, No.1, Jawaharlal Nehru Road<br>Vadapalani, Chennai — 600026</p></div>
+                <div class="rv-b stat-card" style="transition-delay:.1s"><div class="w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center mb-3"><i data-lucide="phone" class="w-5 h-5 text-purple-400"></i></div><h3 class="text-sm font-medium mb-1">Phone</h3><p class="text-[11px] text-white/30 font-light leading-relaxed">Admissions: +91 44 4392 3333<br>Office: +91 44 2472 2020<br>Fax: +91 44 2472 2021</p></div>
+                <div class="rv-b stat-card" style="transition-delay:.15s"><div class="w-10 h-10 rounded-xl bg-teal-500/10 flex items-center justify-center mb-3"><i data-lucide="mail" class="w-5 h-5 text-teal-400"></i></div><h3 class="text-sm font-medium mb-1">Email</h3><p class="text-[11px] text-white/30 font-light leading-relaxed">admissions@vadapalani.srmuniv.ac.in<br>info@vadapalani.srmuniv.ac.in<br>placement@vadapalani.srmuniv.ac.in</p></div>
+                <div class="rv-b stat-card" style="transition-delay:.2s"><div class="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center mb-3"><i data-lucide="clock" class="w-5 h-5 text-amber-400"></i></div><h3 class="text-sm font-medium mb-1">Office Hours</h3><p class="text-[11px] text-white/30 font-light leading-relaxed">Mon–Fri: 9:00 AM – 5:00 PM<br>Sat: 9:00 AM – 1:00 PM<br>Sun: Closed</p></div>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8">
+                <div class="rv-b glass rounded-2xl p-6 md:p-8" style="transition-delay:.1s">
+                    <h3 class="text-lg font-medium tracking-tight mb-6">Send us a message</h3>
+                    <form id="contactForm" novalidate>
+                        <div class="grid sm:grid-cols-2 gap-4 mb-4">
+                            <div><label class="text-[10px] font-semibold uppercase tracking-[.15em] text-white/40 mb-1.5 block">Full Name</label><input required type="text" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-white/20 focus:outline-none focus:border-indigo-500/50 transition-colors" name="name" id="contactName" placeholder="John Doe"></div>
+                            <div><label class="text-[10px] font-semibold uppercase tracking-[.15em] text-white/40 mb-1.5 block">Email</label><input required type="email" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-white/20 focus:outline-none focus:border-indigo-500/50 transition-colors" name="email" id="contactEmail" placeholder="john@email.com"></div>
+                        </div>
+                        <div class="grid sm:grid-cols-2 gap-4 mb-4">
+                            <div><label class="text-[10px] font-semibold uppercase tracking-[.15em] text-white/40 mb-1.5 block">Phone</label><input type="tel" name="phone" id="contactPhone" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-white/20 focus:outline-none focus:border-indigo-500/50 transition-colors" placeholder="+91 98765 43210"></div>
+                            <div><label class="text-[10px] font-semibold uppercase tracking-[.15em] text-white/40 mb-1.5 block">Interest</label><select name="interest" id="contactInterest" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white/60 focus:outline-none focus:border-indigo-500/50 transition-colors"><option>Admissions</option><option>Programs</option><option>Placements</option><option>Research</option><option>Other</option></select></div>
+                        </div>
+                        <div class="mb-5"><label class="text-[10px] font-semibold uppercase tracking-[.15em] text-white/40 mb-1.5 block">Message</label><textarea required rows="4" name="message" id="contactMessage" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-white/20 focus:outline-none focus:border-indigo-500/50 transition-colors resize-none" placeholder="Tell us how we can help..."></textarea></div>
+                        <button type="submit" class="w-full inline-flex items-center justify-center gap-2 bg-white text-black text-[11px] font-bold uppercase tracking-widest px-6 py-3 rounded-full hover:bg-indigo-50 hover:scale-[1.02] transition-all">Send Message <i data-lucide="send" class="w-3.5 h-3.5"></i></button>
+                        <p id="contactStatus" class="text-[10px] mt-3 hidden"></p>
+                    </form>
+                </div>
+                <div class="rv-b" style="transition-delay:.15s">
+                    <div class="glass rounded-2xl overflow-hidden h-full min-h-[400px] relative">
+                        <div class="absolute inset-0 bg-gradient-to-br from-indigo-500/10 via-transparent to-teal-500/10"></div>
+                        <div class="relative z-10 p-8 flex flex-col h-full">
+                            <div class="flex items-center gap-2 mb-4"><i data-lucide="navigation" class="w-4 h-4 text-indigo-400"></i><span class="text-[9px] font-semibold uppercase tracking-[.15em] text-white/35">Find Us</span></div>
+                            <h3 class="text-2xl font-medium tracking-tight mb-3">Vadapalani, Chennai</h3>
+                            <p class="text-xs text-white/40 font-light leading-relaxed mb-6">Located in the heart of Chennai, our campus is easily accessible by metro (Vadapalani Metro Station, 5 min walk), bus (multiple routes), and private transport. Ample parking available on campus.</p>
+                            <div class="space-y-3 mb-6">
+                                <div class="flex items-start gap-2.5"><i data-lucide="train" class="w-4 h-4 text-teal-400 mt-0.5 flex-shrink-0"></i><div><div class="text-xs font-medium text-white/60">Nearest Metro</div><div class="text-[11px] text-white/35 font-light">Vadapalani Station — 400m (5 min walk)</div></div></div>
+                                <div class="flex items-start gap-2.5"><i data-lucide="bus" class="w-4 h-4 text-amber-400 mt-0.5 flex-shrink-0"></i><div><div class="text-xs font-medium text-white/60">Bus Stop</div><div class="text-[11px] text-white/35 font-light">Vadapalani Bus Terminus — 200m</div></div></div>
+                                <div class="flex items-start gap-2.5"><i data-lucide="plane" class="w-4 h-4 text-purple-400 mt-0.5 flex-shrink-0"></i><div><div class="text-xs font-medium text-white/60">Airport</div><div class="text-[11px] text-white/35 font-light">Chennai International — 12 km (25 min)</div></div></div>
+                                <div class="flex items-start gap-2.5"><i data-lucide="car" class="w-4 h-4 text-rose-400 mt-0.5 flex-shrink-0"></i><div><div class="text-xs font-medium text-white/60">Parking</div><div class="text-[11px] text-white/35 font-light">On-campus parking for 500+ vehicles</div></div></div>
+                            </div>
+                            <div class="mt-auto flex gap-3">
+                                <a href="#" onclick="showToast('Opening Google Maps...');return false" class="flex-1 inline-flex items-center justify-center gap-2 glass glass-h text-white text-[10px] font-bold uppercase tracking-widest px-4 py-2.5 rounded-full transition-all"><i data-lucide="map" class="w-3.5 h-3.5"></i>Directions</a>
+                                <a href="#" onclick="showToast('Calling +91 44 4392 3333...');return false" class="flex-1 inline-flex items-center justify-center gap-2 bg-white text-black text-[10px] font-bold uppercase tracking-widest px-4 py-2.5 rounded-full hover:bg-indigo-50 transition-all"><i data-lucide="phone" class="w-3.5 h-3.5"></i>Call</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rv-b mt-16 pt-12 border-t border-white/5" style="transition-delay:.1s">
+                <h3 class="text-center text-lg font-medium tracking-tight mb-8">Connect with us</h3>
+                <div class="flex justify-center gap-3 flex-wrap">
+                    <a href="#" onclick="showToast('Opening Instagram...');return false" class="w-11 h-11 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center transition-colors group"><i data-lucide="instagram" class="w-5 h-5 text-white/40 group-hover:text-white transition-colors"></i></a>
+                    <a href="#" onclick="showToast('Opening LinkedIn...');return false" class="w-11 h-11 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center transition-colors group"><i data-lucide="linkedin" class="w-5 h-5 text-white/40 group-hover:text-white transition-colors"></i></a>
+                    <a href="#" onclick="showToast('Opening YouTube...');return false" class="w-11 h-11 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center transition-colors group"><i data-lucide="youtube" class="w-5 h-5 text-white/40 group-hover:text-white transition-colors"></i></a>
+                    <a href="#" onclick="showToast('Opening X (Twitter)...');return false" class="w-11 h-11 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center transition-colors group"><i data-lucide="twitter" class="w-5 h-5 text-white/40 group-hover:text-white transition-colors"></i></a>
+                    <a href="#" onclick="showToast('Opening Facebook...');return false" class="w-11 h-11 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center transition-colors group"><i data-lucide="facebook" class="w-5 h-5 text-white/40 group-hover:text-white transition-colors"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- ============================================================ -->
+<!-- FOOTER -->
+<!-- ============================================================ -->
+<footer class="border-t border-white/5 bg-[#030303]">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 py-16">
+        <div class="grid md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
+            <div class="lg:col-span-2">
+                <div class="flex items-center gap-2.5 mb-4"><div class="w-9 h-9 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold text-xs">SRM</div><div><div class="text-white text-sm font-semibold tracking-tight leading-none">SRM IST</div><div class="text-[9px] text-white/35 font-medium tracking-widest uppercase mt-0.5">Vadapalani Campus</div></div></div>
+                <p class="text-xs text-white/35 font-light leading-relaxed max-w-sm mb-5">A premier constituent campus of SRM Institute of Science and Technology. NAAC A++ accredited, NIRF Top 50 ranked, with 40 years of educational excellence.</p>
+                <div class="flex gap-2"><a href="#" onclick="showToast('Opening Instagram...');return false" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center transition-colors"><i data-lucide="instagram" class="w-3.5 h-3.5 text-white/40"></i></a><a href="#" onclick="showToast('Opening LinkedIn...');return false" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center transition-colors"><i data-lucide="linkedin" class="w-3.5 h-3.5 text-white/40"></i></a><a href="#" onclick="showToast('Opening YouTube...');return false" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center transition-colors"><i data-lucide="youtube" class="w-3.5 h-3.5 text-white/40"></i></a><a href="#" onclick="showToast('Opening X (Twitter)...');return false" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center transition-colors"><i data-lucide="twitter" class="w-3.5 h-3.5 text-white/40"></i></a></div>
+            </div>
+            <div><h4 class="text-[10px] font-semibold uppercase tracking-[.15em] text-white/50 mb-4">Explore</h4><ul class="space-y-2.5"><li><a href="#" onclick="go('about');return false" class="text-xs text-white/35 hover:text-white transition-colors">About Us</a></li><li><a href="#" onclick="go('academics');return false" class="text-xs text-white/35 hover:text-white transition-colors">Academics</a></li><li><a href="#" onclick="go('campus');return false" class="text-xs text-white/35 hover:text-white transition-colors">Campus Life</a></li><li><a href="#" onclick="go('placements');return false" class="text-xs text-white/35 hover:text-white transition-colors">Placements</a></li><li><a href="#" onclick="go('research');return false" class="text-xs text-white/35 hover:text-white transition-colors">Research</a></li></ul></div>
+            <div><h4 class="text-[10px] font-semibold uppercase tracking-[.15em] text-white/50 mb-4">Admissions</h4><ul class="space-y-2.5"><li><a href="#" onclick="go('admissions');return false" class="text-xs text-white/35 hover:text-white transition-colors">Apply Online</a></li><li><a href="#" onclick="go('admissions');return false" class="text-xs text-white/35 hover:text-white transition-colors">Entrance Exams</a></li><li><a href="#" onclick="go('admissions');return false" class="text-xs text-white/35 hover:text-white transition-colors">Scholarships</a></li><li><a href="#" onclick="go('admissions');return false" class="text-xs text-white/35 hover:text-white transition-colors">Fee Structure</a></li><li><a href="#" onclick="showToast('Downloading brochure...');return false" class="text-xs text-white/35 hover:text-white transition-colors">E-Brochure</a></li></ul></div>
+            <div><h4 class="text-[10px] font-semibold uppercase tracking-[.15em] text-white/50 mb-4">Contact</h4><ul class="space-y-2.5"><li class="text-xs text-white/35 font-light">Vadapalani, Chennai<br>600026, Tamil Nadu</li><li><a href="#" onclick="showToast('Calling +91 44 4392 3333...');return false" class="text-xs text-white/35 hover:text-white transition-colors">+91 44 4392 3333</a></li><li><a href="#" onclick="showToast('Opening email...');return false" class="text-xs text-white/35 hover:text-white transition-colors">admissions@vadapalani.srmuniv.ac.in</a></li><li><a href="#" onclick="go('contact');return false" class="text-xs text-white/35 hover:text-white transition-colors">View All Contacts</a></li></ul></div>
+        </div>
+        <div class="gl mb-6"></div>
+        <div class="flex flex-col md:flex-row items-center justify-between gap-3 text-center">
+            <p class="text-[10px] text-white/25 font-light">© 2025 SRM Institute of Science and Technology, Vadapalani Campus. All rights reserved.</p>
+            <div class="flex gap-5"><a href="#" onclick="showToast('Opening Privacy Policy...');return false" class="text-[10px] text-white/25 hover:text-white/60 transition-colors">Privacy Policy</a><a href="#" onclick="showToast('Opening Terms...');return false" class="text-[10px] text-white/25 hover:text-white/60 transition-colors">Terms of Use</a><a href="#" onclick="showToast('Opening Sitemap...');return false" class="text-[10px] text-white/25 hover:text-white/60 transition-colors">Sitemap</a></div>
+        </div>
+    </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button id="btt" class="btt fixed bottom-6 right-6 z-50 w-11 h-11 rounded-full bg-white text-black flex items-center justify-center shadow-2xl hover:scale-110 transition-transform" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i data-lucide="arrow-up" class="w-4 h-4"></i></button>
+
+<!-- TOAST -->
+<div id="toast" class="toast fixed bottom-8 left-1/2 z-[100] glass rounded-full px-6 py-3 text-sm font-medium text-white flex items-center gap-2 shadow-2xl"><i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i><span id="toastMsg">Message</span></div>
+
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
