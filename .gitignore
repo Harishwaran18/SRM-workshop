@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Runtime data and databases
+backend/data/
+*.db
+*.db-shm
+*.db-wal
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Logs and coverage
+*.log
+npm-debug.log*
+coverage/
+
+# Editor and OS files
+.DS_Store
+.idea/
+.vscode/
+
+# Agent workspace artifacts
+.agent_tmp/
