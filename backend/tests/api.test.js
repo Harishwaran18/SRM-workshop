@@ -174,3 +174,48 @@ test('unknown API routes return a structured 404', async () => {
   assert.equal(body.success, false);
   assert.equal(body.error.code, 'NOT_FOUND');
 });
+
+test('GET /api/about returns milestones, testimonials and stats', async () => {
+  const { status, body } = await api('/api/about');
+  assert.equal(status, 200);
+  assert.ok(body.data.milestones.length >= 3);
+  assert.ok(body.data.testimonials.length >= 3);
+  assert.ok(body.data.stats.length >= 4);
+  assert.equal(body.data.milestones[0].year, 1985);
+});
+
+test('GET /api/campus returns facilities with image URLs', async () => {
+  const { status, body } = await api('/api/campus');
+  assert.equal(status, 200);
+  assert.ok(body.data.facilities.length >= 6);
+  assert.match(body.data.facilities[0].imageUrl, /^https:\/\/picsum\.photos\/seed\//);
+});
+
+test('GET /api/faculty filters by department', async () => {
+  const all = await api('/api/faculty');
+  assert.equal(all.status, 200);
+  assert.ok(all.body.data.length >= 5);
+
+  const filtered = await api('/api/faculty?department=Design');
+  assert.equal(filtered.status, 200);
+  assert.equal(filtered.body.data.length, 1);
+  assert.equal(filtered.body.data[0].department, 'Design');
+});
+
+test('GET /api/curriculum totals 100 percent', async () => {
+  const { status, body } = await api('/api/curriculum');
+  assert.equal(status, 200);
+  const total = body.data.reduce((sum, row) => sum + row.percentage, 0);
+  assert.equal(total, 100);
+});
+
+test('GET /api/content aggregates the whole database', async () => {
+  const { status, body } = await api('/api/content');
+  assert.equal(status, 200);
+  assert.ok(body.data.programs.length >= 8);
+  assert.ok(body.data.facilities.length >= 6);
+  assert.ok(body.data.faculty.length >= 5);
+  assert.ok(body.data.milestones.length >= 3);
+  assert.ok(body.data.placements.recruiters.length >= 5);
+  assert.ok(body.data.research.centers.length >= 3);
+});

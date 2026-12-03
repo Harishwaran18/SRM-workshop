@@ -14,6 +14,15 @@ export function getDb() {
 
   if (config.dbPath !== ':memory:') {
     fs.mkdirSync(path.dirname(config.dbPath), { recursive: true });
+
+    // A fresh checkout ships a complete, pre-seeded database in database/srm.db.
+    // Copy it into the runtime location so the project is usable without reseeding.
+    const seedExists = fs.existsSync(config.seedDbPath);
+    const runtimeExists = fs.existsSync(config.dbPath);
+    const sameFile = path.resolve(config.seedDbPath) === path.resolve(config.dbPath);
+    if (!runtimeExists && seedExists && !sameFile) {
+      fs.copyFileSync(config.seedDbPath, config.dbPath);
+    }
   }
 
   instance = new DatabaseSync(config.dbPath);

@@ -12,6 +12,10 @@
     "start": "npm --prefix backend start",
     "seed": "npm --prefix backend run seed",
     "test": "npm --prefix backend test",
-    "lint": "npm --prefix backend run lint"
+    "lint": "npm --prefix backend run lint",
+    "db:snapshot": "npm --prefix backend run db:snapshot",
+    "db:dump": "npm --prefix backend run db:dump",
+    "db:restore": "node backend/src/db/restore.js",
+    "package": "node scripts/package.mjs"
   }
 }
